@@ -14,7 +14,7 @@ const bundle = await build({
 const scripts = bundle.output.filter((o) => o.type === 'chunk')
 if (scripts.length !== 1) throw Error('The offline page must contain a single script.')
 let js = scripts[0].code.replaceAll('</script', '<\\/script')
-let html = await read('dist/index.html')
+let html = (await read('dist/index.html')).replace(/<link rel="canonical"[^>]*>/, '')
 let css = await read('dist' + html.match(/<link rel="stylesheet".*?href="([^"]+)"/)[1])
 for (const [path, type] of [
   ['/seongjun-oh-resume.pdf', 'application/pdf'],

@@ -1,8 +1,10 @@
 # 오성준의 3D 스크롤 포트폴리오
 
+[3D 데모 열기](https://sunujun-portfolio-3d.vercel.app/) · [15초 자동 재생](https://sunujun-portfolio-3d.vercel.app/?play=1) · [경력 바로 보기](https://sunujun-portfolio-3d.vercel.app/#experience)
+
 스크롤을 내리면 파란 키캡이 들리고 스프링과 회로 기판이 나타납니다. 스위치가 다시 조립될 때까지 웹과 모바일 개발 경험, 채팅 화면의 렌더링 시간을 줄인 과정을 소개합니다.
 
-![코드 기호를 새긴 파란 키캡과 개발자 소개 화면](docs/intro.jpg)
+![코드 기호를 새긴 파란 키캡과 개발자 소개 화면](public/intro.jpg)
 
 하단의 숫자로 장면을 선택하거나 **이력 바로 보기**로 경력과 프로젝트를 확인할 수 있습니다. [기존 이력 포트폴리오](https://sunujun-portfolio.vercel.app/)는 별도 저장소에서 관리합니다.
 
@@ -23,6 +25,10 @@ npm run dev
 ```
 
 기본 개발 주소는 `http://127.0.0.1:5188/`입니다. `npm test`는 장면 전환, 프로젝트 링크, 세션 플래너를 검사합니다. `npm run build`는 타입 검사와 빌드를 거쳐 `dist/`를 생성합니다. `npm run offline`은 폰트와 PDF를 포함한 단일 HTML 파일을 만듭니다.
+
+## 배포
+
+GitHub의 `main` 브랜치를 Vercel 프로젝트 `sunujun-portfolio-3d`에 연결했습니다. 푸시할 때마다 Vercel이 [빌드 설정](vercel.json)에 따라 `npm ci`와 `npm run build`를 실행하고, 빌드에 성공하면 운영 주소를 갱신합니다.
 
 ## 참고
 
