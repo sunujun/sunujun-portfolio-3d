@@ -99,7 +99,7 @@
     margin-top: 21px;
   }
   & .paper-roles > li + li,
-  & :is(.paper-case, .paper-actions) + .paper-case,
+  & .paper-case + .paper-case,
   & .paper-skills > div + div {
     border-top: var(--hairline);
   }
@@ -272,15 +272,11 @@
     margin-top: 0.9em;
     font-weight: 700;
   }
-  & .paper-case:has(+ .paper-actions) .paper-case-body,
-  & .paper-case:not([open]):has(+ .paper-actions) summary {
-    padding-bottom: 8px;
-  }
   & .paper-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0 1.4em;
-    padding: 0 0 clamp(18px, 1.5vw, 28px) calc(var(--icon-size) + var(--icon-gap));
+    margin-top: 0.9em;
   }
   & .paper-actions .paper-source {
     margin-top: 0;
@@ -535,8 +531,7 @@
       font-size: clamp(59px, 10vw, 82px);
       margin-top: 0.14em;
     }
-    & .paper-case-body,
-    & .paper-actions {
+    & .paper-case-body {
       padding-left: 0;
     }
   }

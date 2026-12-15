@@ -7,9 +7,9 @@ it('renders all public resume essentials without client JavaScript', () => {
   const html = renderToString(<App />)
   for (const text of [
     '오성준',
-    '모바일 앱 개발자',
-    'MOBILE APP DEVELOPER',
-    'React Native로 iOS와 Android 앱을',
+    '모바일·웹 개발자',
+    'FRONTEND DEVELOPER',
+    'React Native로 앱을, React로 웹을 만듭니다.',
     '4년 2개월',
     '건국대학교',
     '컴퓨터공학부',
@@ -41,7 +41,7 @@ it('puts mobile experience before web in navigation, projects and skills', () =>
   expect(workProjects.at(-1)?.id).toBe('agents')
   expect(skills.slice(0, 2).map(([group]) => group)).toEqual(['모바일', '네이티브'])
   expect(skills.at(-1)?.[0]).toBe('웹')
-  expect(html).toContain('download="오성준_모바일_앱_개발자_이력서.pdf"')
+  expect(html).toContain('download="오성준_모바일_웹_프론트엔드_이력서.pdf"')
 })
 
 it('links to GitHub and Velog in both the hero and contact section', () => {
@@ -84,33 +84,40 @@ it('exports unique anchors, every project title and a download link', () => {
 
 it('includes Fold and preserves the session planner', () => {
   const html = renderToString(<App />)
-  expect(webProjects.map((p) => p.id)).toEqual(['fold', 'conference'])
+  expect(webProjects.map((p) => p.id)).toEqual(['conference', 'fold'])
   expect(html).toContain('href="#web"')
   expect(html).toContain('웹 프로젝트')
   expect(html).toContain('컨퍼런스 세션 플래너')
   expect(html).not.toMatch(/영화 검색|search-movie|교과 프로젝트/)
   expect(projectFromHash('#project-movie')).toBeUndefined()
   expect(html).toContain('캘린더 저장')
-  expect(html).not.toMatch(/웹·모바일 개발자|오성준_웹모바일_프론트엔드/)
+  expect(html).not.toMatch(/모바일 앱 개발자|MOBILE APP DEVELOPER|오성준_모바일_앱_개발자/)
 })
 
-it('presents two mobile cases before Fold and exposes its report and source', () => {
+it('opens with app experience, presents web skills, and closes with the chat improvement', () => {
   const html = renderToString(<App />)
   const intro = html.split('<section id="intro"')[1].split('</section>')[0]
-  expect([...intro.matchAll(/href="#project-([^"]+)"/g)].map((match) => match[1])).toEqual([
-    'beacon',
-    'works',
-    'fold',
+  expect([...intro.matchAll(/<article class="beat beat-([^"]+)"/g)].map((match) => match[1])).toEqual([
+    'mobile',
+    'web',
+    'speed',
   ])
   expect(intro).toContain('4년 2개월')
-  expect(intro).toContain('Fold')
+  expect(intro).toContain('href="#project-beacon"')
+  expect(intro).toContain('href="#web"')
+  expect(intro).toContain('href="#project-works"')
   expect(intro).toContain('data-counter')
-  const web = html.split('id="web"')[1].split('</section>')[0]
-  expect(web).toContain('id="project-fold"')
-  expect(web).toContain('src="/fold-board.jpg"')
-  expect(web).toContain('loading="lazy"')
-  const links = web.replace(/<details[^>]*>[\s\S]*?<\/details>/g, '')
-  expect(links).toContain('href="https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md"')
-  expect(links).toContain('href="https://github.com/sunujun/fold-workspace"')
+  expect(intro).not.toMatch(/fold/i)
+})
+
+it('keeps Fold and its links inside a regular, closed web project entry', () => {
+  const html = renderToString(<App />)
+  const web = html.split('id="web"')[1].split('id="skills"')[0]
+  const fold = web.match(/<details id="project-fold" class="paper-case">([\s\S]*?)<\/details>/)?.[1]
+  expect(fold).toBeDefined()
+  expect(fold).toContain('src="/fold-board.jpg"')
+  expect(fold).toContain('loading="lazy"')
+  expect(fold).toContain('href="https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md"')
+  expect(fold).toContain('href="https://github.com/sunujun/fold-workspace"')
   expect(web).not.toContain('127.0.0.1')
 })

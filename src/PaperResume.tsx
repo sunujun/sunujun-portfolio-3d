@@ -63,83 +63,81 @@ function Experience() {
 function CaseStudy({ item, group }: { item: Project; group: 'projects' | 'web' }) {
   const isPlanner = item.id === 'conference'
   return (
-    <>
-      <details id={'project-' + item.id} className="paper-case">
-        <summary
-          onClick={(event) => {
-            // A delayed toggle could otherwise clear a link followed just after closing.
-            if (event.currentTarget.closest('details')?.open && location.hash === '#project-' + item.id)
-              history.replaceState(history.state, '', '#' + group)
-          }}
-        >
-          <ProjectIcon id={item.id} />
-          <span>
-            <span className="paper-name">
-              {item.title} <small>{item.label}</small>
-            </span>
-            <span className="paper-summary">{item.headline}</span>
+    <details id={'project-' + item.id} className="paper-case">
+      <summary
+        onClick={(event) => {
+          // A delayed toggle could otherwise clear a link followed just after closing.
+          if (event.currentTarget.closest('details')?.open && location.hash === '#project-' + item.id)
+            history.replaceState(history.state, '', '#' + group)
+        }}
+      >
+        <ProjectIcon id={item.id} />
+        <span>
+          <span className="paper-name">
+            {item.title} <small>{item.label}</small>
           </span>
-          <Plus className="paper-toggle" size={23} strokeWidth={1.5} aria-hidden="true" />
-        </summary>
-        <div className="paper-case-body">
-          <p className="paper-time">{item.period}</p>
-          <p className="paper-prose">{item.summary}</p>
-          {item.preview && (
-            <a
-              className="paper-preview"
-              href={item.preview.src}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={item.title + ' 화면 크게 보기 (새 탭)'}
-            >
-              <img {...item.preview} loading="lazy" decoding="async" />
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-          )}
-          {isPlanner && <Planner />}
-          <h4>맡은 일</h4>
-          <p className="paper-prose">{item.work}</p>
-          <h4>결과</h4>
-          <p className="paper-prose">{item.result}</p>
-          <ul className="paper-tools" aria-label="사용 기술">
-            {item.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
-          {isPlanner && (
+          <span className="paper-summary">{item.headline}</span>
+        </span>
+        <Plus className="paper-toggle" size={23} strokeWidth={1.5} aria-hidden="true" />
+      </summary>
+      <div className="paper-case-body">
+        <p className="paper-time">{item.period}</p>
+        <p className="paper-prose">{item.summary}</p>
+        {item.preview && (
+          <a
+            className="paper-preview"
+            href={item.preview.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={item.title + ' 화면 크게 보기 (새 탭)'}
+          >
+            <img {...item.preview} loading="lazy" decoding="async" />
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        )}
+        {isPlanner && <Planner />}
+        <h4>맡은 일</h4>
+        <p className="paper-prose">{item.work}</p>
+        <h4>결과</h4>
+        <p className="paper-prose">{item.result}</p>
+        <ul className="paper-tools" aria-label="사용 기술">
+          {item.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+        {isPlanner && (
+          <a
+            className="paper-source"
+            href="https://github.com/sunujun/oliveyoung-conf-2026-clone"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            컨퍼런스 클론 소스 보기 <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        )}
+        {item.links && (
+          <div className="paper-actions">
             <a
               className="paper-source"
-              href="https://github.com/sunujun/oliveyoung-conf-2026-clone"
+              href={item.links.primary.href}
               target="_blank"
               rel="noopener noreferrer"
             >
-              컨퍼런스 클론 소스 보기 <ArrowUpRight size={16} aria-hidden="true" />
+              {item.links.primary.label} <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-          )}
-        </div>
-      </details>
-      {item.links && (
-        <div className="paper-actions">
-          <a
-            className="paper-source"
-            href={item.links.primary.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {item.links.primary.label} <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-          <a
-            className="paper-source"
-            href={item.links.source}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={item.title + ' GitHub 소스'}
-          >
-            <Github size={16} aria-hidden="true" /> GitHub 소스
-          </a>
-        </div>
-      )}
-    </>
+            <a
+              className="paper-source"
+              href={item.links.source}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={item.title + ' GitHub 소스'}
+            >
+              <Github size={16} aria-hidden="true" /> GitHub 소스
+            </a>
+          </div>
+        )}
+      </div>
+    </details>
   )
 }
 
@@ -243,7 +241,7 @@ function Contact() {
           <span role="status">{message}</span>
         </div>
         <div className="paper-links">
-          <a href={profile.resume} download="오성준_모바일_앱_개발자_이력서.pdf">
+          <a href={profile.resume} download="오성준_모바일_웹_프론트엔드_이력서.pdf">
             이력서 다운로드 <Download size={17} aria-hidden="true" />
           </a>
           <a href={profile.github} target="_blank" rel="noopener noreferrer">

@@ -1,16 +1,16 @@
-# 오성준 · 모바일 앱 개발자의 3D 포트폴리오
+# 오성준 · 모바일·웹 프론트엔드 개발자의 3D 포트폴리오
 
 [3D 데모 열기](https://sunujun-portfolio-3d.vercel.app/) · [15초 자동 재생](https://sunujun-portfolio-3d.vercel.app/?play=1) · [경력 바로 보기](https://sunujun-portfolio-3d.vercel.app/#experience)
 
-React Native로 iOS와 Android 앱을 설계하고 출시한 경험을 소개합니다. 스크롤을 내리면 파란 키캡이 들리고 스프링과 회로 기판이 나타납니다.
+React Native로 만든 모바일 앱과 React, TypeScript로 구현한 웹 프로젝트를 소개합니다. 스크롤을 내리면 파란 키캡이 들리고 스프링과 회로 기판이 나타납니다.
 
 - 두 번째 장면에서는 지오펜싱과 BLE 비콘으로 출퇴근을 기록하는 [자동 근태 관리 앱](https://sunujun-portfolio-3d.vercel.app/#project-beacon)을 소개합니다.
-- 세 번째 장면에서는 [DoubleUWorks](https://sunujun-portfolio-3d.vercel.app/#project-works)의 채팅 렌더링 시간을 20ms에서 8ms로 줄인 과정을 보여 줍니다.
-- 마지막 장면에서는 웹 협업 도구 [Fold](https://sunujun-portfolio-3d.vercel.app/#project-fold)로 이어집니다. [소스 코드](https://github.com/sunujun/fold-workspace)와 [성능 개선 기록](https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md)을 공개했습니다.
+- 세 번째 장면에서는 키보드 스위치의 움직임과 글자 전환을 스크롤에 맞춘 [웹 구현 과정](#구현)을 소개합니다.
+- 마지막에는 [DoubleUWorks](https://sunujun-portfolio-3d.vercel.app/#project-works)의 채팅 렌더링 시간을 20ms에서 8ms로 줄인 과정을 보여 줍니다.
 
 ![코드 기호를 새긴 파란 키캡과 개발자 소개 화면](public/intro.jpg)
 
-하단의 숫자로 장면을 선택하거나 **이력 바로 보기**로 경력과 앱 개발 실무를 확인할 수 있습니다. [웹 프로젝트](https://sunujun-portfolio-3d.vercel.app/#web)에는 Fold와 컨퍼런스 세션 플래너를 담았습니다. [기존 이력 포트폴리오](https://sunujun-portfolio.vercel.app/)는 별도 저장소에서 관리합니다.
+하단의 숫자로 장면을 선택하거나 **이력 바로 보기**로 경력과 앱 개발 실무를 확인할 수 있습니다. [웹 프로젝트](https://sunujun-portfolio-3d.vercel.app/#web)에는 컨퍼런스 세션 플래너와 협업 도구 [Fold](https://sunujun-portfolio-3d.vercel.app/#project-fold)를 담았습니다. [기존 이력 포트폴리오](https://sunujun-portfolio.vercel.app/)는 별도 저장소에서 관리합니다.
 
 ## 성능 개선
 

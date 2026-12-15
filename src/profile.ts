@@ -1,6 +1,6 @@
 export const profile = {
   name: '오성준',
-  role: '모바일 앱 개발자',
+  role: '모바일·웹 개발자',
   total: '4년 2개월',
   email: 'tiger8708@gmail.com',
   github: 'https://github.com/sunujun',
@@ -23,6 +23,19 @@ export type Project = {
 }
 
 export const webProjects: Project[] = [
+  {
+    id: 'conference',
+    title: '컨퍼런스 세션 플래너',
+    label: '개인 학습 프로젝트',
+    period: '2026.12',
+    headline: 'React와 TypeScript로 만든 시간표에서 세션을 골라 캘린더에 저장해 보세요.',
+    summary:
+      '컨퍼런스 사이트를 재구성하면서 시간표에서 고른 세션이 장바구니에도 바로 반영되도록 했습니다. 아래 데모에서 시간이 겹치는 세션을 선택해 보세요.',
+    work: 'React와 TypeScript로 세션을 관리하고, 두 발표의 시작과 종료 시각을 비교하는 로직을 화면에서 분리했습니다. 상세 링크를 직접 열거나 뒤로 가도 사용자가 보던 발표로 돌아오도록 구현했습니다.',
+    result:
+      '일부 시간만 겹치는 경우와 한 강연이 끝나자마자 다음 강연이 시작하는 경우를 나눠 테스트했습니다. 한국 시간을 UTC로 바꾸고 한글 제목이 잘리지 않도록 UTF-8 바이트 단위로 캘린더 파일을 생성합니다.',
+    tags: ['React', 'TypeScript', 'Vite', 'Vitest', 'iCalendar'],
+  },
   {
     id: 'fold',
     title: 'Fold',
@@ -48,19 +61,6 @@ export const webProjects: Project[] = [
       },
       source: 'https://github.com/sunujun/fold-workspace',
     },
-  },
-  {
-    id: 'conference',
-    title: '컨퍼런스 세션 플래너',
-    label: '개인 학습 프로젝트',
-    period: '2026.12',
-    headline: 'React와 TypeScript로 만든 시간표에서 세션을 골라 캘린더에 저장해 보세요.',
-    summary:
-      '컨퍼런스 사이트를 재구성하면서 시간표에서 고른 세션이 장바구니에도 바로 반영되도록 했습니다. 아래 데모에서 시간이 겹치는 세션을 선택해 보세요.',
-    work: 'React와 TypeScript로 세션을 관리하고, 두 발표의 시작과 종료 시각을 비교하는 로직을 화면에서 분리했습니다. 상세 링크를 직접 열거나 뒤로 가도 사용자가 보던 발표로 돌아오도록 구현했습니다.',
-    result:
-      '일부 시간만 겹치는 경우와 한 강연이 끝나자마자 다음 강연이 시작하는 경우를 나눠 테스트했습니다. 한국 시간을 UTC로 바꾸고 한글 제목이 잘리지 않도록 UTF-8 바이트 단위로 캘린더 파일을 생성합니다.',
-    tags: ['React', 'TypeScript', 'Vite', 'Vitest', 'iCalendar'],
   },
 ]
 

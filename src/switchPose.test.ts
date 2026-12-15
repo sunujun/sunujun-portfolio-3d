@@ -26,10 +26,10 @@ describe('scroll-driven key switch', () => {
   })
 })
 
-it('reveals the measured chat improvement during the third scene, including reverse scroll', () => {
+it('reveals the measured chat improvement during the final scene, including reverse scroll', () => {
   expect(renderSaving(stops[1])).toBe(0)
-  expect(renderSaving(0.55)).toBeGreaterThan(0)
-  expect(renderSaving(stops[2])).toBe(60)
+  expect(renderSaving(0.87)).toBeGreaterThan(0)
+  expect(renderSaving(stops[2])).toBe(0)
   expect(renderSaving(stops[3])).toBe(60)
-  expect(renderSaving(0.49)).toBe(0)
+  expect(renderSaving(0.8)).toBe(0)
 })

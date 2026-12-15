@@ -401,7 +401,7 @@ a:focus-visible {
   border-bottom: 1px solid currentColor;
   gap: 0.77em;
 }
-.beat-speed {
+.beat-web {
   left: auto;
   right: var(--edge);
   color: #101a2a;
@@ -409,10 +409,10 @@ a:focus-visible {
 .beat-mobile h2 {
   font-size: min(12.3vw, 22svh, 235px);
 }
-.beat-speed h2 i {
+.beat-web h2 i {
   color: var(--blue);
 }
-.beat-web h2 i {
+.beat-speed h2 i {
   color: #92aaff;
 }
 .beat-speed h2 {

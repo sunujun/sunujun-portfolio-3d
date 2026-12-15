@@ -5,7 +5,7 @@ import { profile } from './profile'
 import { runStory } from './story'
 import { stops } from './switchPose'
 
-const chapters = ['소개', '모바일 개발', '채팅 성능 개선', '웹 프로젝트 Fold']
+const chapters = ['소개', '모바일 개발', '웹 개발', '채팅 성능 개선']
 const nav = [
   ['experience', '경력'],
   ['projects', '앱 개발 실무'],
@@ -62,7 +62,7 @@ function Header() {
         <a
           className="pdf"
           href={profile.resume}
-          download="오성준_모바일_앱_개발자_이력서.pdf"
+          download="오성준_모바일_웹_프론트엔드_이력서.pdf"
           aria-label="이력서 다운로드"
         >
           이력서 <Download size={16} strokeWidth={1.7} aria-hidden="true" />
@@ -92,8 +92,8 @@ function Showreel() {
           <div className="midnight" />
         </div>
         <div className="ribbon" aria-hidden="true">
-          <span>React Native</span> &nbsp;·&nbsp; Swift &nbsp;·&nbsp; Kotlin &nbsp;·&nbsp; iOS &nbsp;·&nbsp;
-          Android
+          <span>React Native</span> &nbsp;·&nbsp; Swift &nbsp;·&nbsp; Kotlin &nbsp;·&nbsp; React &nbsp;·&nbsp;
+          TypeScript
         </div>
         <div className="ground" aria-hidden="true"></div>
         <div className="object" aria-hidden="true">
@@ -102,7 +102,7 @@ function Showreel() {
         <div className="hero-copy">
           <div className="kicker">
             <span className="pip" aria-hidden="true" />
-            MOBILE APP DEVELOPER<span className="tenure"> / {profile.total}</span>
+            FRONTEND DEVELOPER<span className="tenure"> / {profile.total}</span>
           </div>
           <h1 aria-label="Seongjun Oh">
             <span>
@@ -117,7 +117,7 @@ function Showreel() {
               {profile.role} {profile.name}입니다.
             </strong>
             <br />
-            React Native로 iOS와 Android 앱을 만듭니다.
+            React Native로 앱을, React로 웹을 만듭니다.
           </p>
           <div className="socials">
             <a className="app-link" href="#projects">
@@ -145,8 +145,22 @@ function Showreel() {
             자동 근태 관리 앱 보기 <ArrowDownRight aria-hidden="true" size={18} />
           </a>
         </article>
+        <article className="beat beat-web" aria-label="웹 개발 소개" inert>
+          <div className="kicker">03 &nbsp; / &nbsp; REACT &amp; TYPESCRIPT</div>
+          <h2>
+            Web<i>.</i>
+          </h2>
+          <h3>스크롤로 조립하는 키보드 스위치.</h3>
+          <p>
+            Three.js로 키캡과 스프링, 기판을 만들었습니다. 스크롤 위치에 맞춰 부품을 움직이고 GSAP으로 글자
+            전환 시점을 맞췄습니다.
+          </p>
+          <a href="#web">
+            웹 프로젝트 보기 <ArrowDownRight aria-hidden="true" size={18} />
+          </a>
+        </article>
         <article className="beat beat-speed" aria-label="채팅 성능 개선" inert>
-          <div className="kicker">03 &nbsp; / &nbsp; REACT NATIVE</div>
+          <div className="kicker">04 &nbsp; / &nbsp; REACT NATIVE</div>
           <h2 aria-label="렌더링 시간 60% 단축">
             <span data-counter>60</span>
             <i>%</i>
@@ -158,20 +172,6 @@ function Showreel() {
           </p>
           <a href="#project-works">
             DoubleUWorks 자세히 보기 <ArrowDownRight aria-hidden="true" size={18} />
-          </a>
-        </article>
-        <article className="beat beat-web" aria-label="웹 프로젝트 Fold" inert>
-          <div className="kicker">04 &nbsp; / &nbsp; WEB · NEXT.JS</div>
-          <h2>
-            Fold<i>.</i>
-          </h2>
-          <h3>팀의 보드와 문서를 실시간으로.</h3>
-          <p>
-            팀원이 옮긴 카드를 바로 확인하고 회의 노트를 함께 편집하는 웹 앱입니다. 작업 1,000개 중 처음
-            그리는 카드를 35개로 줄였습니다.
-          </p>
-          <a href="#project-fold">
-            Fold 구현과 성능 개선 보기 <ArrowDownRight aria-hidden="true" size={18} />
           </a>
         </article>
         <div className="meter" role="group" aria-label="소개 장면 이동">

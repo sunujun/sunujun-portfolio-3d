@@ -167,7 +167,7 @@ export function runStory(root: HTMLElement) {
       setInteractive(article, v)
       actions[i].progress(v)
     })
-    if (b > 0) {
+    if (c > 0) {
       const count = String(renderSaving(p))
       if (counter.textContent !== count) counter.textContent = count
     }
