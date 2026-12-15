@@ -1,16 +1,15 @@
 import { expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { App } from './App'
-import { companies, profile, projects, webProjects, workProjects, projectFromHash } from './profile'
+import { companies, profile, projects, webProjects, workProjects, projectFromHash, skills } from './profile'
 
 it('renders all public resume essentials without client JavaScript', () => {
   const html = renderToString(<App />)
   for (const text of [
     '오성준',
-    '웹·모바일 개발자',
-    'FRONTEND DEVELOPER',
-    'React로 웹을',
-    'React Native로 앱을',
+    '모바일 앱 개발자',
+    'MOBILE APP DEVELOPER',
+    'React Native로 iOS와 Android 앱을',
     '4년 2개월',
     '건국대학교',
     '컴퓨터공학부',
@@ -29,6 +28,22 @@ it('renders all public resume essentials without client JavaScript', () => {
     /올리브영|define:OMNI|oliveyoung\.tech|010[ -]?\d{4}|생년월일|이력서 \(6\)|\/Users\//i,
   )
 })
+it('puts mobile experience before web in navigation, projects and skills', () => {
+  const html = renderToString(<App />)
+  const nav = html.split('<nav ')[1].split('</nav>')[0]
+  expect(nav).toContain('앱 개발 실무')
+  expect(nav).toContain('href="#projects"')
+  expect(nav).toContain('href="#web"')
+  expect(nav.indexOf('href="#projects"')).toBeLessThan(nav.indexOf('href="#web"'))
+  expect(html.indexOf('id="experience"')).toBeLessThan(html.indexOf('id="projects"'))
+  expect(html.indexOf('id="projects"')).toBeLessThan(html.indexOf('id="web"'))
+  expect(workProjects.slice(0, 2).map((p) => p.id)).toEqual(['works', 'beacon'])
+  expect(workProjects.at(-1)?.id).toBe('agents')
+  expect(skills.slice(0, 2).map(([group]) => group)).toEqual(['모바일', '네이티브'])
+  expect(skills.at(-1)?.[0]).toBe('웹')
+  expect(html).toContain('download="오성준_모바일_앱_개발자_이력서.pdf"')
+})
+
 it('links to GitHub and Velog in both the hero and contact section', () => {
   const html = renderToString(<App />)
   const hero = html.split('<section id="intro"')[1].split('</section>')[0]
@@ -42,7 +57,7 @@ it('links to GitHub and Velog in both the hero and contact section', () => {
 it('links every career entry to an existing project and covers every project', () => {
   expect(companies).toHaveLength(4)
   expect(workProjects).toHaveLength(7)
-  expect(projects).toHaveLength(8)
+  expect(projects).toHaveLength(9)
   const ids = projects.map((p) => p.id)
   expect(new Set(ids).size).toBe(projects.length)
   expect(new Set(companies.flatMap((c) => c.projects))).toEqual(new Set(workProjects.map((p) => p.id)))
@@ -58,7 +73,7 @@ it('exports unique anchors, every project title and a download link', () => {
   const html = renderToString(<App />)
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])
   expect(new Set(ids).size).toBe(ids.length)
-  for (const id of ['intro', 'experience', 'web', 'projects', 'skills', 'contact']) expect(ids).toContain(id)
+  for (const id of ['intro', 'experience', 'projects', 'web', 'skills', 'contact']) expect(ids).toContain(id)
   for (const item of projects) {
     expect(ids).toContain('project-' + item.id)
     expect(html).toContain(item.title)
@@ -67,14 +82,35 @@ it('exports unique anchors, every project title and a download link', () => {
   expect(html).toContain('https://github.com/sunujun')
 })
 
-it('features the interactive conference planner as the only personal web project', () => {
+it('includes Fold and preserves the session planner', () => {
   const html = renderToString(<App />)
-  expect(webProjects.map((p) => p.id)).toEqual(['conference'])
+  expect(webProjects.map((p) => p.id)).toEqual(['fold', 'conference'])
   expect(html).toContain('href="#web"')
   expect(html).toContain('웹 프로젝트')
   expect(html).toContain('컨퍼런스 세션 플래너')
   expect(html).not.toMatch(/영화 검색|search-movie|교과 프로젝트/)
   expect(projectFromHash('#project-movie')).toBeUndefined()
   expect(html).toContain('캘린더 저장')
-  expect(html).not.toMatch(/REACT NATIVE DEVELOPER|오성준_모바일개발자/)
+  expect(html).not.toMatch(/웹·모바일 개발자|오성준_웹모바일_프론트엔드/)
+})
+
+it('presents two mobile cases before Fold and exposes its report and source', () => {
+  const html = renderToString(<App />)
+  const intro = html.split('<section id="intro"')[1].split('</section>')[0]
+  expect([...intro.matchAll(/href="#project-([^"]+)"/g)].map((match) => match[1])).toEqual([
+    'beacon',
+    'works',
+    'fold',
+  ])
+  expect(intro).toContain('4년 2개월')
+  expect(intro).toContain('Fold')
+  expect(intro).toContain('data-counter')
+  const web = html.split('id="web"')[1].split('</section>')[0]
+  expect(web).toContain('id="project-fold"')
+  expect(web).toContain('src="/fold-board.jpg"')
+  expect(web).toContain('loading="lazy"')
+  const links = web.replace(/<details[^>]*>[\s\S]*?<\/details>/g, '')
+  expect(links).toContain('href="https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md"')
+  expect(links).toContain('href="https://github.com/sunujun/fold-workspace"')
+  expect(web).not.toContain('127.0.0.1')
 })

@@ -1,6 +1,6 @@
 export const profile = {
   name: '오성준',
-  role: '웹·모바일 개발자',
+  role: '모바일 앱 개발자',
   total: '4년 2개월',
   email: 'tiger8708@gmail.com',
   github: 'https://github.com/sunujun',
@@ -8,7 +8,47 @@ export const profile = {
   resume: '/seongjun-oh-resume.pdf',
 }
 
-export const webProjects = [
+export type Project = {
+  id: string
+  title: string
+  label: string
+  period: string
+  headline: string
+  summary: string
+  work: string
+  result: string
+  tags: string[]
+  preview?: { src: string; alt: string; width: number; height: number }
+  links?: { primary: { label: string; href: string }; source: string }
+}
+
+export const webProjects: Project[] = [
+  {
+    id: 'fold',
+    title: 'Fold',
+    label: '실시간 협업 도구',
+    period: '2026.12',
+    headline: '팀원과 칸반 보드를 공유하고 회의 노트를 동시에 편집할 수 있습니다.',
+    summary:
+      '같은 작업을 보드, 목록, 타임라인으로 볼 수 있습니다. 협업 체험에서는 두 팀원의 화면이 나란히 열립니다. 한쪽에서 작업을 ‘검토 중’으로 바꾸면 다른 쪽 목록에도 바로 반영됩니다.',
+    work: '작업 변경은 SSE로 전달하고, 여러 사람이 동시에 입력한 문서는 Yjs로 병합했습니다. 칸반 보드에는 카드마다 높이를 측정하는 가상 스크롤을 적용해 화면 주변의 카드만 렌더링했습니다.',
+    result:
+      '작업 1,000개가 있는 보드에서 처음 그리는 카드를 1,000개에서 35개로 줄였습니다. 로컬 데스크톱에서 5회 측정한 결과, 첫 콘텐츠 표시 시간의 중앙값이 208ms에서 88ms로 줄었습니다.',
+    tags: ['Next.js', 'React', 'TypeScript', 'TanStack Query', 'SSE', 'Yjs', 'SQLite'],
+    preview: {
+      src: '/fold-board.jpg',
+      alt: 'Fold에서 Orbit 앱 리뉴얼 작업을 할 일, 진행 중, 검토 중, 완료로 나눈 칸반 보드',
+      width: 1440,
+      height: 900,
+    },
+    links: {
+      primary: {
+        label: '성능 개선 기록',
+        href: 'https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md',
+      },
+      source: 'https://github.com/sunujun/fold-workspace',
+    },
+  },
   {
     id: 'conference',
     title: '컨퍼런스 세션 플래너',
@@ -24,7 +64,7 @@ export const webProjects = [
   },
 ]
 
-export const workProjects = [
+export const workProjects: Project[] = [
   {
     id: 'works',
     title: 'DoubleUWorks',
@@ -78,19 +118,6 @@ export const workProjects = [
     tags: ['React Native', 'TypeScript', 'OKLCH', 'WebView'],
   },
   {
-    id: 'agents',
-    title: 'AI 코딩 워크플로우',
-    label: '개발 환경',
-    period: '2025.08 — 2026.06',
-    headline: '팀원 8명이 함께 쓰는 AI 코드 작성·검증 절차를 만들었습니다.',
-    summary:
-      '개발자마다 AI에 전달하는 프로젝트 설명과 작업 규칙이 달라서 같은 기능을 요청해도 결과가 제각각이었습니다.',
-    work: '프로젝트 구조와 코드 작성 규칙을 공통 문서로 정리했습니다. 요구사항 분석, 구현, 테스트와 리뷰를 나누고 Git Worktree에서 병렬로 작업하게 했습니다. 타입 검사나 테스트에 실패한 코드는 수정 단계로 돌아가도록 구성했습니다.',
-    result:
-      '팀원 8명이 실무에 도입했습니다. 도입 후 코드 리뷰에서 컨벤션 위반 지적은 0회였고, 개발팀 간담회에서 우수 사례로 선정됐습니다.',
-    tags: ['Claude Code', 'Git Worktree', 'TypeScript', 'ESLint'],
-  },
-  {
     id: 'moji',
     title: 'Moji',
     label: '소셜 앱',
@@ -115,10 +142,22 @@ export const workProjects = [
     result: '다국어 환경을 적용하고 Jenkins와 GitLab으로 빌드를 자동화해 양대 스토어 출시까지 이어갔습니다.',
     tags: ['React Native', 'Reanimated', 'Gesture Handler', 'Jenkins'],
   },
+  {
+    id: 'agents',
+    title: 'AI 코딩 워크플로우',
+    label: '개발 환경',
+    period: '2025.08 — 2026.06',
+    headline: '팀원 8명이 함께 쓰는 AI 코드 작성·검증 절차를 만들었습니다.',
+    summary:
+      '개발자마다 AI에 전달하는 프로젝트 설명과 작업 규칙이 달라서 같은 기능을 요청해도 결과가 제각각이었습니다.',
+    work: '프로젝트 구조와 코드 작성 규칙을 공통 문서로 정리했습니다. 요구사항 분석, 구현, 테스트와 리뷰를 나누고 Git Worktree에서 병렬로 작업하게 했습니다. 타입 검사나 테스트에 실패한 코드는 수정 단계로 돌아가도록 구성했습니다.',
+    result:
+      '팀원 8명이 실무에 도입했습니다. 도입 후 코드 리뷰에서 컨벤션 위반 지적은 0회였고, 개발팀 간담회에서 우수 사례로 선정됐습니다.',
+    tags: ['Claude Code', 'Git Worktree', 'TypeScript', 'ESLint'],
+  },
 ]
 
-export const projects = [...webProjects, ...workProjects]
-export type Project = (typeof projects)[number]
+export const projects = [...workProjects, ...webProjects]
 export const companies = [
   {
     name: '더블티',
@@ -155,11 +194,11 @@ export const companies = [
 ]
 
 export const skills = [
-  ['웹', 'React', 'TypeScript', 'JavaScript', 'React Router', 'Vite'],
   ['모바일', 'React Native', 'iOS', 'Android'],
   ['네이티브', 'Swift', 'Kotlin', 'BLE', 'Core Location'],
   ['상태·통신', 'Zustand', 'React Query', 'Socket.IO', 'Firebase'],
   ['테스트·배포', 'Vitest', 'Jest', 'Sentry', 'Jenkins', 'Vercel'],
+  ['웹', 'React', 'TypeScript', 'JavaScript', 'React Router', 'Vite'],
 ]
 export function projectFromHash(hash: string) {
   return projects.find((item) => hash === '#project-' + item.id)

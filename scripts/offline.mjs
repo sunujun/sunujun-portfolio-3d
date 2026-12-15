@@ -21,6 +21,7 @@ let css = await read('dist' + html.match(/<link rel="stylesheet".*?href="([^"]+)
 for (const [path, type] of [
   ['/seongjun-oh-resume.pdf', 'application/pdf'],
   ['/mark.svg', 'image/svg+xml'],
+  ['/fold-board.jpg', 'image/jpeg'],
 ]) {
   const data = await url('dist' + path, type)
   html = html.replaceAll(path, data)

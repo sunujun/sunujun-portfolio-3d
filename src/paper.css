@@ -99,7 +99,7 @@
     margin-top: 21px;
   }
   & .paper-roles > li + li,
-  & .paper-case + .paper-case,
+  & :is(.paper-case, .paper-actions) + .paper-case,
   & .paper-skills > div + div {
     border-top: var(--hairline);
   }
@@ -185,15 +185,18 @@
     margin-bottom: 15px;
     letter-spacing: -0.045em;
   }
-  & #projects {
+  & #web {
     margin-top: clamp(52px, 5vw, 96px);
   }
   & .paper-category + .paper-case {
     border-top: 1px solid var(--ink);
   }
-  & .paper-case {
+  & :where(#projects, #web) {
+    scroll-margin-top: clamp(20px, 3vw, 46px);
     --icon-size: clamp(42px, 3.7vw, 68px);
     --icon-gap: clamp(16px, 1.35vw, 28px);
+  }
+  & .paper-case {
     scroll-margin-top: 14px;
   }
   & .paper-case summary {
@@ -268,6 +271,46 @@
     font-size: 0.9em;
     margin-top: 0.9em;
     font-weight: 700;
+  }
+  & .paper-case:has(+ .paper-actions) .paper-case-body,
+  & .paper-case:not([open]):has(+ .paper-actions) summary {
+    padding-bottom: 8px;
+  }
+  & .paper-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.4em;
+    padding: 0 0 clamp(18px, 1.5vw, 28px) calc(var(--icon-size) + var(--icon-gap));
+  }
+  & .paper-actions .paper-source {
+    margin-top: 0;
+    min-height: 44px;
+  }
+  & .paper-preview {
+    display: block;
+    position: relative;
+    margin-top: 1.25em;
+    border-radius: 8px;
+  }
+  & .paper-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+    border: var(--hairline);
+  }
+  & .paper-preview svg {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 6px;
+    box-sizing: content-box;
+    border-radius: 50%;
+    background: var(--ink);
+    color: white;
+  }
+  & .paper-preview:is(:hover, :focus-visible) svg {
+    background: var(--blue);
   }
   & .planner {
     margin-block: 28px;
@@ -492,7 +535,8 @@
       font-size: clamp(59px, 10vw, 82px);
       margin-top: 0.14em;
     }
-    & .paper-case-body {
+    & .paper-case-body,
+    & .paper-actions {
       padding-left: 0;
     }
   }
@@ -517,7 +561,7 @@
       column-gap: 16px;
       margin-top: 12px;
     }
-    & .paper-case {
+    & :where(#projects, #web) {
       --icon-size: 38px;
       --icon-gap: 12px;
     }

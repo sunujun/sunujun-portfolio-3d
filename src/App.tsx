@@ -5,11 +5,11 @@ import { profile } from './profile'
 import { runStory } from './story'
 import { stops } from './switchPose'
 
-const chapters = ['소개', '웹 개발', '모바일 개발', '성능 개선']
+const chapters = ['소개', '모바일 개발', '채팅 성능 개선', '웹 프로젝트 Fold']
 const nav = [
   ['experience', '경력'],
+  ['projects', '앱 개발 실무'],
   ['web', '웹 프로젝트'],
-  ['projects', '실무 프로젝트'],
   ['skills', '기술과 학력'],
   ['contact', '연락처'],
 ]
@@ -62,7 +62,7 @@ function Header() {
         <a
           className="pdf"
           href={profile.resume}
-          download="오성준_웹모바일_프론트엔드_이력서.pdf"
+          download="오성준_모바일_앱_개발자_이력서.pdf"
           aria-label="이력서 다운로드"
         >
           이력서 <Download size={16} strokeWidth={1.7} aria-hidden="true" />
@@ -92,8 +92,8 @@ function Showreel() {
           <div className="midnight" />
         </div>
         <div className="ribbon" aria-hidden="true">
-          <span>React</span> &nbsp;·&nbsp; React Native &nbsp;·&nbsp; TypeScript &nbsp;·&nbsp; React
-          &nbsp;·&nbsp; React Native{' '}
+          <span>React Native</span> &nbsp;·&nbsp; Swift &nbsp;·&nbsp; Kotlin &nbsp;·&nbsp; iOS &nbsp;·&nbsp;
+          Android
         </div>
         <div className="ground" aria-hidden="true"></div>
         <div className="object" aria-hidden="true">
@@ -102,7 +102,7 @@ function Showreel() {
         <div className="hero-copy">
           <div className="kicker">
             <span className="pip" aria-hidden="true" />
-            FRONTEND DEVELOPER<span className="year"> / 2026</span>
+            MOBILE APP DEVELOPER<span className="tenure"> / {profile.total}</span>
           </div>
           <h1 aria-label="Seongjun Oh">
             <span>
@@ -113,11 +113,16 @@ function Showreel() {
             </span>
           </h1>
           <p>
-            <strong>웹·모바일 개발자 오성준입니다.</strong>
+            <strong>
+              {profile.role} {profile.name}입니다.
+            </strong>
             <br />
-            React로 웹을, React Native로 앱을 만듭니다.
+            React Native로 iOS와 Android 앱을 만듭니다.
           </p>
           <div className="socials">
+            <a className="app-link" href="#projects">
+              앱 개발 실무 <ArrowDownRight size={15} aria-hidden="true" />
+            </a>
             <a href={profile.github} target="_blank" rel="noreferrer">
               GitHub <ArrowUpRight size={15} aria-hidden="true" />
             </a>
@@ -126,36 +131,22 @@ function Showreel() {
             </a>
           </div>
         </div>
-        <article className="beat beat-web" aria-label="웹 프로젝트 소개" inert>
-          <div className="kicker">02 &nbsp; / &nbsp; REACT &amp; TYPESCRIPT</div>
-          <h2>
-            Web<i>.</i>
-          </h2>
-          <h3>듣고 싶은 발표를 한눈에.</h3>
-          <p>
-            시간표에서 고른 세션을 장바구니와 동기화하고, 시간이 겹치면 바로 알려 주는 컨퍼런스 플래너를
-            만들었습니다.
-          </p>
-          <a href="#project-conference">
-            세션 플래너 체험하기 <ArrowDownRight aria-hidden="true" size={18} />
-          </a>
-        </article>
         <article className="beat beat-mobile" aria-label="모바일 프로젝트 소개" inert>
-          <div className="kicker">03 &nbsp; / &nbsp; REACT NATIVE</div>
+          <div className="kicker">02 &nbsp; / &nbsp; iOS &amp; ANDROID</div>
           <h2>
             Mobile<i>.</i>
           </h2>
           <h3>앱을 열지 않아도 출퇴근 기록이 남도록.</h3>
           <p>
-            iOS와 Android에서 비콘 신호로 사무실 출입을 감지했습니다. 약 20명이 1년간 사용한 동안 누락과
-            오탐이 없었습니다.
+            지오펜싱과 BLE 비콘으로 사무실 출입을 감지했습니다. 약 20명의 출퇴근 기록을 1년간 대조한 결과
+            누락과 오탐은 0건이었습니다.
           </p>
           <a href="#project-beacon">
             자동 근태 관리 앱 보기 <ArrowDownRight aria-hidden="true" size={18} />
           </a>
         </article>
         <article className="beat beat-speed" aria-label="채팅 성능 개선" inert>
-          <div className="kicker">04 &nbsp; / &nbsp; PERFORMANCE</div>
+          <div className="kicker">03 &nbsp; / &nbsp; REACT NATIVE</div>
           <h2 aria-label="렌더링 시간 60% 단축">
             <span data-counter>60</span>
             <i>%</i>
@@ -167,6 +158,20 @@ function Showreel() {
           </p>
           <a href="#project-works">
             DoubleUWorks 자세히 보기 <ArrowDownRight aria-hidden="true" size={18} />
+          </a>
+        </article>
+        <article className="beat beat-web" aria-label="웹 프로젝트 Fold" inert>
+          <div className="kicker">04 &nbsp; / &nbsp; WEB · NEXT.JS</div>
+          <h2>
+            Fold<i>.</i>
+          </h2>
+          <h3>팀의 보드와 문서를 실시간으로.</h3>
+          <p>
+            팀원이 옮긴 카드를 바로 확인하고 회의 노트를 함께 편집하는 웹 앱입니다. 작업 1,000개 중 처음
+            그리는 카드를 35개로 줄였습니다.
+          </p>
+          <a href="#project-fold">
+            Fold 구현과 성능 개선 보기 <ArrowDownRight aria-hidden="true" size={18} />
           </a>
         </article>
         <div className="meter" role="group" aria-label="소개 장면 이동">

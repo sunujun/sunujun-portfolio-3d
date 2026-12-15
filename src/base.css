@@ -263,9 +263,9 @@ a:focus-visible {
   letter-spacing: 0.145em;
   white-space: nowrap;
 }
-.year {
-  opacity: 0.57;
-  letter-spacing: 0.09em;
+.tenure {
+  color: #515158;
+  letter-spacing: 0;
   white-space: pre;
 }
 .pip {
@@ -355,9 +355,13 @@ a:focus-visible {
 .to-paper svg {
   transition: transform 0.24s ease;
 }
-.socials a:hover svg {
+.socials .app-link {
+  color: var(--blue);
+}
+.socials a:not(.app-link):hover svg {
   transform: translate(2px, -2px);
 }
+.socials .app-link:hover svg,
 .beat a:hover svg,
 .to-paper:hover svg {
   transform: translate(3px, 3px);
@@ -397,7 +401,7 @@ a:focus-visible {
   border-bottom: 1px solid currentColor;
   gap: 0.77em;
 }
-.beat-mobile {
+.beat-speed {
   left: auto;
   right: var(--edge);
   color: #101a2a;
@@ -405,11 +409,11 @@ a:focus-visible {
 .beat-mobile h2 {
   font-size: min(12.3vw, 22svh, 235px);
 }
-.beat-mobile h2 i {
+.beat-speed h2 i {
   color: var(--blue);
 }
-.beat-speed i {
-  color: #7695ff !important;
+.beat-web h2 i {
+  color: #92aaff;
 }
 .beat-speed h2 {
   font-variant-numeric: tabular-nums;

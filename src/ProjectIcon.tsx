@@ -11,6 +11,19 @@ type Artwork = {
 }
 
 const artwork: Record<string, Artwork> = {
+  fold: {
+    light: '#f9f8ff',
+    dark: '#d6cfff',
+    ink: '#5946f5',
+    glyph: (
+      <g transform="translate(10 10) scale(1.22)">
+        <path d="M3 10 20 1h13L16 10v25L3 28z" fill="#4536db" />
+        <path d="M3 10h13L33 1H20z" fill="#9582ff" />
+        <path d="M3 10h13v25L3 28z" fill="#6551ed" />
+        <path d="M16 16 32 8v11l-16 8z" fill="currentColor" />
+      </g>
+    ),
+  },
   conference: {
     light: '#444b42',
     dark: '#171b19',
