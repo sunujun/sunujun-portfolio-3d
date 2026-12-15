@@ -28,6 +28,21 @@ npm run dev
 
 기본 개발 주소는 `http://127.0.0.1:5188/`입니다. `npm test`는 장면 전환, 모바일 캔버스 크기, 3D 모델의 그리기 부하, 프로젝트 링크, 세션 플래너를 검사합니다. `npm run build`는 타입 검사와 빌드를 거쳐 `dist/`를 생성합니다. `npm run offline`은 폰트와 PDF를 포함한 단일 HTML 파일을 만듭니다.
 
+## 첫 화면과 글꼴
+
+첫 화면에는 [키캡의 정지 이미지](public/key0.webp)를 먼저 표시합니다. 이름의 등장 애니메이션은 CSS로 시작하고, WebGL이 첫 장면을 그린 뒤에 이미지와 캔버스를 교체합니다. 경력과 프로젝트로 바로 들어오면 3D 초기화를 건너뜁니다.
+
+[웹 글꼴](src/fonts)은 Pretendard와 Fraunces에서 필요한 글자를 추려 만들었습니다. 한글 글꼴은 Portfolio Sans로 이름을 바꾸었고, 영문 제목은 Fraunces의 가변 축을 유지합니다. 원본의 저작권과 라이선스는 [글꼴 라이선스](public/licenses)에 있습니다.
+
+평소 빌드에는 저장소에 있는 글꼴을 사용합니다. 이력 내용을 수정해 한글 음절을 추가할 때는 `npm ci` 후 아래 명령으로 글꼴을 갱신할 수 있습니다.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install 'fonttools[woff]==4.69.1'
+.venv/bin/python scripts/subset-fonts.py
+npm run build && npm run check:fonts
+```
+
 ## 배포
 
 GitHub의 `main` 브랜치를 Vercel 프로젝트 `sunujun-portfolio-3d`에 연결했습니다. 푸시할 때마다 Vercel이 [빌드 설정](vercel.json)에 따라 `npm ci`와 `npm run build`를 실행하고, 빌드에 성공하면 운영 주소를 갱신합니다.

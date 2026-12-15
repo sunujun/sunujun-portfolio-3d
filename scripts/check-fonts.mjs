@@ -1,18 +1,19 @@
-import { readdirSync, statSync } from 'node:fs'
+import { readdirSync, statSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const directory = 'dist/assets'
-const fonts = readdirSync(directory).filter(
-  (file) => file.startsWith('Pretendard-') && file.endsWith('.woff2'),
-)
+const html = readFileSync('dist/index.html', 'utf8')
+const fonts = readdirSync(directory).filter((file) => file.endsWith('.woff2'))
 const bytes = fonts.reduce((sum, file) => sum + statSync(join(directory, file)).size, 0)
-const original = ['Regular', 'Bold'].reduce((sum, style) => {
-  const path = 'node_modules/pretendard/dist/web/static/woff2/Pretendard-' + style + '.woff2'
-  return sum + statSync(path).size
-}, 0)
-console.log(
-  `Pretendard WOFF2 files: ${fonts.length}, ${bytes} bytes vs ${original} bytes for the two full weights.`,
-)
-if (fonts.length !== 2 || bytes > 550_000) {
-  throw new Error('Expected two production font files within a combined budget of 550 kB')
+console.log(`Initial WOFF2 files: ${fonts.length}, ${bytes} bytes`)
+if (fonts.length !== 3 || bytes > 185_000)
+  throw new Error('Expected three font files within a combined budget of 185 kB')
+for (const file of fonts) {
+  const preload = html.match(/<link\b[^>]*>/g)?.find((tag) => tag.includes('/assets/' + file))
+  if (
+    !preload?.includes('rel="preload"') ||
+    !preload.includes('as="font"') ||
+    !preload.includes('crossorigin')
+  )
+    throw new Error(`Missing font preload for ${file}`)
 }

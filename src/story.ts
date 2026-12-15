@@ -71,25 +71,6 @@ export function runStory(root: HTMLElement) {
         .to(el, { opacity: 1, duration: 0.001 }, 1)
       actions.push(tl)
     })
-    if (!motion.matches && !window.location.hash && scrollY < 2) {
-      gsap.from(hero.querySelectorAll('h1 span'), {
-        opacity: 0,
-        yPercent: 28,
-        rotation: 2,
-        transformOrigin: 'left bottom',
-        stagger: 0.105,
-        duration: 0.92,
-        ease: 'power4.out',
-      })
-      gsap.from(hero.querySelectorAll('.kicker,p,.socials'), {
-        opacity: 0,
-        y: 14,
-        delay: 0.18,
-        duration: 0.72,
-        stagger: 0.09,
-        ease: 'power3.out',
-      })
-    }
   }, root)
   function refresh() {
     const w = pin.clientWidth,
@@ -141,7 +122,10 @@ export function runStory(root: HTMLElement) {
     const weight = 1 - Math.exp(-Math.min(32, elapsed) / 130)
     dx += (mx - dx) * weight
     dy += (my - dy) * weight
-    if (studio && !stage.classList.contains('poster')) studio.draw(p, dx, dy, shot)
+    if (studio && !stage.classList.contains('poster')) {
+      studio.draw(p, dx, dy, shot)
+      if (!stage.classList.contains('drawn')) stage.classList.add('drawn')
+    }
     if (p !== target || Math.abs(mx - dx) + Math.abs(my - dy) > 0.0006) redraw()
   }
   function redraw() {
@@ -324,7 +308,6 @@ export function runStory(root: HTMLElement) {
       dirty = true
       redraw()
       stage.classList.remove('poster')
-      stage.classList.add('drawn')
     },
     { signal },
   )
@@ -338,7 +321,6 @@ export function runStory(root: HTMLElement) {
       studio.resize(width, height)
       dirty = true
       redraw()
-      stage.classList.add('drawn')
     } catch {
       if (signal.aborted) return
       unavailable = true

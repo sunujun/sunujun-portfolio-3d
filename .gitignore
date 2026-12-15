@@ -10,3 +10,4 @@ artifacts/
 Seongjun-Oh.*
 *.pdf
 !/public/seongjun-oh-resume.pdf
+.venv/

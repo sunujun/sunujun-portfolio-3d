@@ -1,20 +1,20 @@
 @font-face {
-  font-family: Pretendard;
+  font-family: PortfolioSans;
   font-weight: 100 549;
   font-display: swap;
-  src: url('pretendard/dist/web/static/woff2-subset/Pretendard-Regular.subset.woff2') format('woff2');
+  src: url('./fonts/PortfolioSans-Regular.woff2') format('woff2');
 }
 @font-face {
-  font-family: Pretendard;
+  font-family: PortfolioSans;
   font-weight: 550 900;
   font-display: swap;
-  src: url('pretendard/dist/web/static/woff2-subset/Pretendard-Bold.subset.woff2') format('woff2');
+  src: url('./fonts/PortfolioSans-Bold.woff2') format('woff2');
 }
 @font-face {
   font-family: Fraunces;
   font-weight: 100 900;
   font-display: swap;
-  src: url('@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');
+  src: url('./fonts/Fraunces-Display.woff2') format('woff2');
 }
 :root {
   --display: Fraunces, Georgia, serif;
@@ -25,7 +25,7 @@
   --blue: #244bfd;
   --edge: max(var(--gutter), 50vw - 840px);
   font-family:
-    Pretendard,
+    PortfolioSans,
     -apple-system,
     BlinkMacSystemFont,
     'Apple SD Gothic Neo',
@@ -239,14 +239,6 @@ a:focus-visible {
   filter: blur(11px);
   pointer-events: none;
 }
-.object {
-  opacity: 0;
-  transition: opacity 0.55s;
-}
-.object.drawn,
-.object.poster {
-  opacity: 1;
-}
 .sculpture {
   display: block;
 }
@@ -266,7 +258,7 @@ a:focus-visible {
   align-items: center;
   gap: 0.87em;
   font:
-    700 clamp(11px, 0.86vw, 16px)/1.2 Pretendard,
+    700 clamp(11px, 0.86vw, 16px)/1.2 PortfolioSans,
     sans-serif;
   letter-spacing: 0.145em;
   white-space: nowrap;
@@ -291,6 +283,37 @@ a:focus-visible {
     'WONK' 1;
   letter-spacing: -0.031em;
   margin: 0.201em 0 0.228em -0.037em;
+}
+/* Start the entrance with the first styled paint. Hydration must not hide text again. */
+@keyframes enter-title {
+  from {
+    opacity: 0;
+    transform: translateY(28%) rotate(2deg);
+  }
+}
+@keyframes enter-line {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy h1 span {
+    transform-origin: left bottom;
+    animation: enter-title 0.84s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .hero-copy h1 span + span {
+    animation-delay: 0.1s;
+  }
+  .hero-copy :is(.kicker, p, .socials) {
+    animation: enter-line 0.6s 0.08s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .hero-copy p {
+    animation-delay: 0.14s;
+  }
+  .hero-copy .socials {
+    animation-delay: 0.2s;
+  }
 }
 .hero-copy h1 em {
   font-style: normal;
@@ -688,7 +711,6 @@ a:focus-visible {
     position: relative;
     min-height: 540px;
   }
-  .object,
   .masthead,
   .socials svg,
   .to-paper svg {
@@ -699,17 +721,24 @@ a:focus-visible {
     display: none;
   }
 }
-.object.poster::after {
+/* Match the projected bounds of the first frame, including the WebP's padding.
+   Keep the still visible through hydration and the first GPU draw. */
+.object:not(.drawn)::after {
   content: '';
   position: absolute;
   left: 73%;
-  top: 52%;
-  translate: -50% -50%;
-  width: min(45vw, 68svh);
+  top: 52.3%;
+  translate: -50.98% -50.42%;
+  width: min(46.704%, 67.219svh);
   aspect-ratio: 1;
   background: url('/key0.webp') center/contain no-repeat;
 }
-.object.poster canvas {
+@media (scripting: enabled) {
+  :root:has(:target) #intro:not(:target) .object:not([data-frame])::after {
+    content: none;
+  }
+}
+.object:not(.drawn) canvas {
   visibility: hidden;
 }
 .object.poster[data-frame='1']::after {
@@ -726,13 +755,17 @@ a:focus-visible {
   background-image: url('/key3.webp');
 }
 @media (max-width: 760px) and (min-height: 500px), (max-width: 519px) {
-  .object.poster[data-frame]::after,
-  .object.poster::after {
+  .object:not(.drawn)::after {
+    left: 53.45%;
+    top: clamp(65.2%, 59.295% + 44.88px, 67.1%);
+    width: min(82.943%, clamp(34.846svh, 57.024svh - 127.53px, 40.244svh));
+  }
+  .object.poster[data-frame]:not([data-frame='0'])::after {
     top: 66%;
     left: 50%;
     width: min(80vw, 35svh);
   }
-  .object.poster:is([data-frame='1'], [data-frame='2'])::after {
+  .object.poster[data-frame]:is([data-frame='1'], [data-frame='2'])::after {
     top: 68%;
     width: min(92vw, 40svh);
   }
@@ -849,18 +882,8 @@ a:focus-visible {
   }
 }
 @media (scripting: none) {
-  .object {
-    opacity: 1;
-    background: url('/key0.webp') 95% 55% / min(46vw, 68svh) auto no-repeat;
-  }
   .beat {
     display: none;
-  }
-}
-@media (scripting: none) and (max-width: 760px) and (min-height: 500px) {
-  .object {
-    background-position: center 82%;
-    background-size: min(77vw, 38svh);
   }
 }
 .masthead.closeup[data-menu='false'] {
