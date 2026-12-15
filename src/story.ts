@@ -1,11 +1,13 @@
 import { gsap } from 'gsap'
 import Lenis from 'lenis'
 import { clamp, poseAt, reading, step, stops } from './switchPose'
+import { followScroll, mobileLayout, onTouch } from './motionBudget'
 import type { createStudio } from './Studio'
 type Studio = ReturnType<typeof createStudio>
 const prefers = '(prefers-reduced-motion: reduce)'
 export function runStory(root: HTMLElement) {
   const motion = matchMedia(prefers)
+  const coarse = matchMedia('(any-pointer: coarse)')
   const pin = root.querySelector<HTMLElement>('.pin')!
   const canvas = pin.querySelector('canvas')!
   const find = (sel: string) => pin.querySelector<HTMLElement>(sel)!
@@ -24,6 +26,9 @@ export function runStory(root: HTMLElement) {
   const controller = new AbortController(),
     signal = controller.signal
   let smooth: Lenis | undefined, studio: Studio | undefined
+  let loading = false,
+    unavailable = !('WebGL2RenderingContext' in window),
+    introEnd = 0
   let width = 0,
     height = 0,
     range = 0,
@@ -31,12 +36,15 @@ export function runStory(root: HTMLElement) {
     visible = false,
     activated = -1
   let tourRaf = 0,
-    touring = false
+    touring = false,
+    wantsTour = !location.hash && new URLSearchParams(location.search).get('play') === '1'
   let dx = 0,
     dy = 0,
     mx = 0,
     my = 0,
-    last = -10,
+    dirty = true,
+    lastTime = 0,
+    pixelRatio = 0,
     raf = 0
   const actions: gsap.core.Timeline[] = []
   const ctx = gsap.context(() => {
@@ -84,42 +92,70 @@ export function runStory(root: HTMLElement) {
     }
   }, root)
   function refresh() {
-    width = pin.clientWidth
-    height = pin.clientHeight
-    range = Math.max(1, root.offsetHeight - height)
+    const w = pin.clientWidth,
+      h = pin.clientHeight
+    const distance = Math.max(1, root.offsetHeight - h)
+    // An anchor such as #experience leaves the bottom of the pin behind the fixed header.
+    introEnd = distance + h - header.offsetHeight - 1
+    const dpr = window.devicePixelRatio || 1
+    if (width === w && height === h && range === distance && pixelRatio === dpr) return
+    width = w
+    height = h
+    range = distance
+    pixelRatio = dpr
     studio?.resize(width, height)
-    last = -10
-    paint()
+    tune()
   }
-  function frame() {
+
+  // Read the latest scroll offset once, then draw the text and the model with
+  // the same pose. Several native scroll events can arrive in one frame.
+  function frame(now: number) {
     raf = 0
-    if (!studio || !visible || document.hidden || stage.classList.contains('poster')) return
-    dx += (mx - dx) * 0.12
-    dy += (my - dy) * 0.12
-    studio.draw(progress, dx, dy)
-    if (Math.abs(mx - dx) + Math.abs(my - dy) > 0.0006) redraw()
+    if (document.hidden) return
+    const elapsed = lastTime ? now - lastTime : 16.67
+    lastTime = now
+    const scroll = Math.max(0, window.scrollY)
+    const target = motion.matches ? 0 : clamp(scroll / range)
+    visible = scroll < introEnd
+    const paper = scroll > range + height * 0.04
+    const p =
+      dirty || smooth || touring || paper || motion.matches ? target : followScroll(progress, target, elapsed)
+    const dark = (p > 0.135 && p < 0.448) || p > 0.769
+    const theme = paper ? 'paper' : dark ? 'inverse' : 'light'
+    if (header.dataset.theme !== theme) {
+      header.dataset.theme = theme
+      if (paper) header.classList.remove('closeup')
+    }
+    if (!visible) {
+      dirty = true
+      return
+    }
+    if (!studio && !loading && !unavailable && !motion.matches) void loadStudio()
+    const changed = dirty || p !== progress
+    const moving = Math.abs(mx - dx) + Math.abs(my - dy) > 0.0006
+    if (!changed && !moving) return
+    dirty = false
+    progress = p
+    const shot = poseAt(p)
+    if (changed) paint(p, shot, dark)
+    const weight = 1 - Math.exp(-Math.min(32, elapsed) / 130)
+    dx += (mx - dx) * weight
+    dy += (my - dy) * weight
+    if (studio && !stage.classList.contains('poster')) studio.draw(p, dx, dy, shot)
+    if (p !== target || Math.abs(mx - dx) + Math.abs(my - dy) > 0.0006) redraw()
   }
   function redraw() {
     if (!raf) raf = requestAnimationFrame(frame)
   }
-  function paint() {
-    const scroll = Math.max(0, window.scrollY)
-    const p = (progress = motion.matches ? 0 : clamp(scroll / range))
-    visible = scroll < range + height
-    const paper = scroll > range + height * 0.04
-    const dark = (p > 0.135 && p < 0.448) || p > 0.769
-    const theme = paper ? 'paper' : dark ? 'inverse' : 'light'
-    if (header.dataset.theme !== theme) header.dataset.theme = theme
-    if (paper) header.classList.remove('closeup')
-    if (!visible || p === last) return
-    last = p
-    const compact = width <= 760 && (height >= 500 || width < 520)
-    const shot = poseAt(p)
-    header.classList.toggle(
-      'closeup',
-      !paper && ((p > 0.089 && p < 0.178) || (p > 0.401 && p < 0.522) || (p > 0.724 && p < 0.845)),
-    )
-    pin.classList.toggle('closeup', header.classList.contains('closeup'))
+  function setInteractive(element: HTMLElement, opacity: number) {
+    const inert = opacity < 0.65
+    if (element.inert !== inert) element.inert = inert
+  }
+  function paint(p: number, shot: ReturnType<typeof poseAt>, dark: boolean) {
+    const compact = mobileLayout(width, height)
+    const closeup = (p > 0.089 && p < 0.178) || (p > 0.401 && p < 0.522) || (p > 0.724 && p < 0.845)
+    header.classList.toggle('closeup', closeup)
+    pin.classList.toggle('closeup', closeup)
     const phase = reading(p)
     const mounted = 1 - step(0.003, 0.115, p)
     const reveal = step(0.012, 0.195, p)
@@ -127,33 +163,38 @@ export function runStory(root: HTMLElement) {
     const shadow = step(0.7, 0.842, p)
     pin.classList.toggle('dark-shot', dark)
     wash.style.clipPath =
-      'circle(' + (reveal * 100).toFixed(3) + '% at ' + (compact ? '50% 68%' : '73% 52%') + ')'
+      reveal === 0 || reveal === 1
+        ? 'none'
+        : 'circle(' + (reveal * 100).toFixed(3) + '% at ' + (compact ? '50% 68%' : '73% 52%') + ')'
     wash.style.visibility = reveal > 0 ? 'visible' : 'hidden'
     frost.style.opacity = String(cool)
     night.style.opacity = String(shadow)
     hero.style.transform =
       'translate3d(0,' + (mounted - 1) * 13 + 'vh,0) scale(' + (1 + 0.04 * (1 - mounted)) + ')'
     hero.style.opacity = String(mounted)
-    hero.inert = mounted < 0.65
+    setInteractive(hero, mounted)
     const a = step(0.143, 0.231, p) * (1 - step(0.35, 0.426, p))
     const b = step(0.485, 0.565, p) * (1 - step(0.68, 0.754, p))
     const c = step(0.797, 0.884, p)
     ;[a, b, c].forEach((v, i) => {
+      if (actions[i].progress() === v) return
       const article = articles[i]
       article.style.visibility = v === 0 ? 'hidden' : 'visible'
-      article.inert = v < 0.65
-      if (actions[i].progress() !== v) actions[i].progress(v)
+      setInteractive(article, v)
+      actions[i].progress(v)
     })
-    counter.textContent = String(Math.round(60 * step(0.818, 0.927, p)))
+    const count = String(Math.round(60 * step(0.818, 0.927, p)))
+    if (c > 0 && counter.textContent !== count) counter.textContent = count
     ribbon.style.opacity = String(0.115 * step(0.096, 0.17, p) * (1 - step(0.735, 0.83, p)))
-    ribbon.style.transform = 'translate3d(' + -p * 33 + '%,0,0)'
+    if (p > 0.096 && p < 0.83) ribbon.style.transform = 'translate3d(' + -p * 33 + '%,0,0)'
     const g = ground.style
-    g.left = compact ? '50%' : shot.x * 100 + '%'
+    const offset = compact ? 0 : (shot.x - 0.73) * width
     g.opacity = String(
       (1 - 0.93 * shot.spread) * (1 - 0.88 * step(0.062, 0.127, p)) * (1 - step(0.735, 0.82, p)) +
         0.1 * step(0.84, 0.92, p),
     )
-    g.transform = 'translate(-50%,-50%) scale(' + (1 - 0.3 * shot.spread + shot.press) + ')'
+    g.transform =
+      'translate3d(calc(-50% + ' + offset + 'px),-50%,0) scale(' + (1 - 0.3 * shot.spread + shot.press) + ')'
     if (activated !== phase) {
       activated = phase
       stage.dataset.frame = String(phase)
@@ -167,22 +208,17 @@ export function runStory(root: HTMLElement) {
       mx = 0
       my = 0
     }
-    redraw()
   }
   function cancelTour() {
+    wantsTour = false
     if (!touring) return
     touring = false
     cancelAnimationFrame(tourRaf)
   }
   // The optional hands-free preview uses exactly the same scroll timeline.
   function tour() {
-    if (
-      motion.matches ||
-      window.location.hash ||
-      scrollY > 2 ||
-      new URLSearchParams(location.search).get('play') !== '1'
-    )
-      return
+    if (!wantsTour || motion.matches || window.location.hash || scrollY > 2) return
+    wantsTour = false
     const start = performance.now()
     touring = true
     function move(now: number) {
@@ -190,6 +226,7 @@ export function runStory(root: HTMLElement) {
       const s = (now - start) / 1000
       const p = 0.29 * step(1.3, 4.6, s) + 0.325 * step(5.7, 9.1, s) + 0.385 * step(10.25, 14.55, s)
       if (smooth) smooth.scrollTo(range * p, { immediate: true, force: true })
+      else window.scrollTo({ top: range * p, behavior: 'instant' })
       if (s < 15) tourRaf = requestAnimationFrame(move)
       else touring = false
     }
@@ -199,29 +236,44 @@ export function runStory(root: HTMLElement) {
     cancelTour()
     const top = n === stops.length ? range + height - header.clientHeight : stops[n] * range
     if (smooth) smooth.scrollTo(top, { duration: 1.12, easing: (t) => 1 - (1 - t) ** 3 })
-    else window.scrollTo({ top, behavior: 'instant' })
+    else window.scrollTo({ top, behavior: motion.matches ? 'instant' : 'smooth' })
   }
   function tune() {
-    smooth?.destroy()
-    smooth = motion.matches
-      ? undefined
-      : new Lenis({ autoRaf: true, lerp: 0.108, smoothWheel: true, syncTouch: false, anchors: false })
+    // Lenis attaches blocking touch listeners even with syncTouch disabled.
+    // Never install them on phones, tablets or touch-enabled laptops.
+    if (motion.matches || onTouch(width, coarse.matches)) {
+      smooth?.destroy()
+      smooth = undefined
+    } else if (!smooth) {
+      smooth = new Lenis({ autoRaf: true, lerp: 0.108, smoothWheel: true, syncTouch: false, anchors: false })
+    }
+    if (!studio) stage.classList.toggle('poster', motion.matches || unavailable)
     if (motion.matches) {
+      cancelTour()
       mx = my = dx = dy = 0
     }
-    refresh()
+    dirty = true
+    redraw()
   }
   function onVisibility() {
     if (!document.hidden) {
-      last = -5
-      paint()
+      dirty = true
+      redraw()
     }
   }
   const opts = { signal, passive: true }
   for (const event of ['wheel', 'pointerdown', 'touchstart', 'keydown', 'hashchange'])
     window.addEventListener(event, cancelTour, opts)
-  window.addEventListener('scroll', paint, opts)
-  window.addEventListener('resize', refresh, opts)
+  window.addEventListener('scroll', redraw, opts)
+  // Mobile browser chrome can fire resize continuously while the svh pin stays fixed.
+  // ResizeObserver handles actual layout changes. Only a screen-density change needs a fallback.
+  window.addEventListener(
+    'resize',
+    () => {
+      if ((window.devicePixelRatio || 1) !== pixelRatio) refresh()
+    },
+    opts,
+  )
   window.addEventListener(
     'pointermove',
     (e) => {
@@ -243,6 +295,7 @@ export function runStory(root: HTMLElement) {
   )
   document.addEventListener('visibilitychange', onVisibility, opts)
   motion.addEventListener('change', tune, opts)
+  coarse.addEventListener('change', tune, opts)
   ticks.forEach((n, i) => n.addEventListener('click', () => go(i), { signal }))
   next.addEventListener('click', () => go(Math.min(reading(progress) + 1, stops.length)), { signal })
   // Always let the browser resolve hashes, the keyboard and the history stack.
@@ -251,16 +304,15 @@ export function runStory(root: HTMLElement) {
     (e) => {
       if (!(e.target as Element).closest('a[href^="#"]')) return
       smooth?.scrollTo(window.scrollY, { immediate: true, force: true })
-      requestAnimationFrame(() => {
-        last = -4
-        paint()
-      })
+      dirty = true
+      redraw()
     },
     { signal, capture: true },
   )
   const sizeWatch = new ResizeObserver(refresh)
   sizeWatch.observe(pin)
-  tune()
+  sizeWatch.observe(root)
+  refresh()
   const fallback = () => {
     stage.classList.remove('drawn')
     stage.classList.add('poster')
@@ -269,30 +321,34 @@ export function runStory(root: HTMLElement) {
   canvas.addEventListener(
     'webglcontextrestored',
     () => {
-      last = -10
-      paint()
+      dirty = true
+      redraw()
       stage.classList.remove('poster')
       stage.classList.add('drawn')
     },
     { signal },
   )
-  if (!motion.matches && 'WebGL2RenderingContext' in window)
-    import('./Studio')
-      .then(({ createStudio }) => {
-        if (signal.aborted) return
-        studio = createStudio(canvas)
-        studio.resize(width, height)
-        studio.draw(progress)
-        stage.classList.add('drawn')
-      })
-      .catch(fallback)
-      .finally(() => {
-        if (!signal.aborted) tour()
-      })
-  else {
-    fallback()
+  async function loadStudio() {
+    loading = true
+    try {
+      const { createStudio } = await import('./Studio')
+      // The reader may have skipped to the résumé while the chunk was in flight.
+      if (signal.aborted || document.hidden || motion.matches || scrollY >= introEnd) return
+      studio = createStudio(canvas, mobileLayout(width, height))
+      studio.resize(width, height)
+      dirty = true
+      redraw()
+      stage.classList.add('drawn')
+    } catch {
+      if (signal.aborted) return
+      unavailable = true
+      fallback()
+    } finally {
+      loading = false
+    }
     tour()
   }
+  if (unavailable) tour()
   return () => {
     cancelTour()
     controller.abort()

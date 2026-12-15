@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { makeBoard } from './SwitchBoard'
 import { poseAt, step } from './switchPose'
+import { drawingArea, mobileLayout } from './motionBudget'
 
 const tau = Math.PI * 2
 type Finish = T.MeshStandardMaterial
@@ -23,13 +24,13 @@ function box(
   z: number,
   r = 0.025,
 ) {
-  return mesh(parent, new RoundedBoxGeometry(w, h, d, 3, r), mat, x, y, z)
+  return mesh(parent, new RoundedBoxGeometry(w, h, d, r < 0.04 ? 1 : 2, r), mat, x, y, z)
 }
 function cylinder(g: T.Object3D, m: T.Material, r: number, h: number, x: number, y: number, z: number) {
-  return mesh(g, new T.CylinderGeometry(r, r, h, 48), m, x, y, z)
+  return mesh(g, new T.CylinderGeometry(r, r, h, r < 0.15 ? 20 : 40), m, x, y, z)
 }
 function ring(g: T.Object3D, m: T.Material, r: number, h: number, x: number, y: number, z: number) {
-  const obj = mesh(g, new T.TorusGeometry(r, h, 12, 56), m, x, y, z)
+  const obj = mesh(g, new T.TorusGeometry(r, h, 8, 40), m, x, y, z)
   obj.rotation.x = Math.PI / 2
   return obj
 }
@@ -176,8 +177,10 @@ function shellGeometry() {
   g.computeVertexNormals()
   return g
 }
-function legend() {
-  return artwork(1536, 1536, (ctx) => {
+function legend(compact: boolean) {
+  const size = compact ? 1024 : 1536
+  return artwork(size, size, (ctx) => {
+    ctx.scale(size / 1536, size / 1536)
     ctx.fillStyle = '#123cdb'
     ctx.fillRect(0, 0, 1536, 1536)
     ctx.translate(768, 768)
@@ -219,30 +222,43 @@ function printPlate(g: T.Group, front: boolean) {
   tag.rotation.y = front ? 0 : Math.PI
   tag.rotation.x = -0.192
 }
+// Each part owns its geometries. The eight clear lid pieces share one material
+// and move together, so the renderer can draw both sides in two passes total.
 function batch(parent: T.Group) {
   const materials = new Map<T.Material, T.BufferGeometry[]>()
   for (const child of [...parent.children]) {
-    if (!(child instanceof T.Mesh) || Array.isArray(child.material) || child.material.transparent) continue
+    if (!(child instanceof T.Mesh) || Array.isArray(child.material)) continue
     child.updateMatrix()
-    const g = child.geometry.index ? child.geometry.toNonIndexed() : child.geometry.clone()
+    const g = child.geometry
     g.applyMatrix4(child.matrix)
     if (!materials.has(child.material)) materials.set(child.material, [])
     materials.get(child.material)!.push(g)
-    child.geometry.dispose()
     parent.remove(child)
   }
   for (const [m, gs] of materials) {
+    if (gs.length === 1) {
+      mesh(parent, gs[0], m)
+      continue
+    }
+    // Three requires a uniform index mode. Only add indices in mixed batches,
+    // keeping the spring's shared vertices and plain box batches intact.
+    if (gs.some((g) => g.index)) {
+      for (const g of gs) {
+        if (!g.index) g.setIndex(Array.from({ length: g.attributes.position.count }, (_, i) => i))
+      }
+    }
     const result = mergeGeometries(gs)
-    if (result) mesh(parent, result, m)
+    if (!result) throw new Error('Incompatible switch geometry')
+    mesh(parent, result, m)
     for (const g of gs) g.dispose()
   }
 }
-function buildSwitch(scene: T.Scene) {
+function buildSwitch(scene: T.Scene, compact: boolean) {
   const rig = new T.Group()
   scene.add(rig)
   const bump = roughnessMap()
   const shell = new T.MeshPhysicalMaterial({
-    map: legend(),
+    map: legend(compact),
     metalness: 0.12,
     roughness: 0.36,
     specularIntensity: 0.36,
@@ -324,7 +340,7 @@ function buildSwitch(scene: T.Scene) {
       ang = t * tau * 9.45
     pts.push(new T.Vector3(0.314 * Math.cos(ang), t - 0.5, 0.314 * Math.sin(ang)))
   }
-  mesh(coil, new T.TubeGeometry(new T.CatmullRomCurve3(pts), 420, 0.034, 10, false), chrome)
+  mesh(coil, new T.TubeGeometry(new T.CatmullRomCurve3(pts), 350, 0.034, 8, false), chrome)
   ring(coil, chrome, 0.314, 0.034, 0, 0.5, 0)
   ring(coil, chrome, 0.314, 0.034, 0, -0.5, 0)
   box(tray, dark, 2.26, 0.184, 2.26, 0, -0.007, 0, 0.116)
@@ -359,7 +375,7 @@ function buildSwitch(scene: T.Scene) {
   return { rig, cap, shaft, cover, coil, tray, board, foot }
 }
 
-export function createStudio(canvas: HTMLCanvasElement) {
+export function createStudio(canvas: HTMLCanvasElement, compact = false) {
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' })
   renderer.setClearColor(0, 0)
   renderer.toneMapping = T.NeutralToneMapping
@@ -375,21 +391,27 @@ export function createStudio(canvas: HTMLCanvasElement) {
   const rim = new T.DirectionalLight(0xb3ccff, 1.0)
   rim.position.set(4, 2, -3)
   scene.add(rim)
-  const model = buildSwitch(scene)
+  const model = buildSwitch(scene, compact)
   const { rig, cap, shaft, coil, cover, tray, board, foot } = model
   let width = 0,
-    height = 0
+    height = 0,
+    crop = 0,
+    pixelRatio = 0
   function resize(w: number, h: number) {
+    const area = drawingArea(w, h, window.devicePixelRatio || 1)
+    if (width === w && height === h && pixelRatio === area.ratio) return
     width = w
     height = h
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2, 2260 / Math.max(w, h)))
-    renderer.setSize(w, h, false)
+    crop = area.top
+    pixelRatio = area.ratio
+    canvas.style.top = crop + 'px'
+    canvas.style.height = area.height + 'px'
+    renderer.setDrawingBufferSize(w, area.height, pixelRatio)
   }
-  function draw(t: number, dx = 0, dy = 0, hover = 0, press = 0) {
-    const p = poseAt(t)
-    const small = width <= 760 && (height >= 500 || width < 520)
+  function draw(t: number, dx = 0, dy = 0, p = poseAt(t)) {
+    const small = mobileLayout(width, height)
     const k = p.spread
-    const closedPress = p.press + press * 0.133
+    const closedPress = p.press
     const intro = 1 - step(0.025, 0.195, t)
     const room = step(575, 760, height)
     const portraitScale = Math.min(
@@ -402,12 +424,9 @@ export function createStudio(canvas: HTMLCanvasElement) {
     const x = small ? 0.5 + (p.x - 0.5) * 0.15 : p.x
     const y = small ? 0.695 - 0.024 * intro - 0.019 * room : p.y + 0.036 + 0.023 * k
     camera.position.z = 19
-    camera.aspect = width / height
     camera.fov = (2 * Math.atan(height / (2 * 19 * scale)) * 180) / Math.PI
-    camera.setViewOffset(width, height, width * (0.5 - x), height * (0.5 - y), width, height)
-    camera.updateProjectionMatrix()
+    camera.setViewOffset(width, height, width * (0.5 - x), height * (0.5 - y) + crop, width, height - crop)
     rig.rotation.set(p.pitch + dy, p.yaw + dx, p.roll + 0.35 * dx, 'ZXY')
-    rig.position.y = hover
     cap.position.y = 0.06 + 1.8 * k - closedPress
     cap.rotation.y = 0.13 * k
     shaft.position.y = 0.035 + 1.14 * k - closedPress

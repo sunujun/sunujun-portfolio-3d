@@ -17,9 +17,10 @@ function Header() {
   const [menu, setMenu] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
   useEffect(() => {
+    if (!menu) return
     const close = () => setMenu(false)
     const esc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && menu) {
+      if (e.key === 'Escape') {
         close()
         toggle.current?.focus()
       }
