@@ -13,6 +13,15 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/seongjun-oh-resume.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"seongjun-oh-resume.pdf\"; filename*=UTF-8''%EC%98%A4%EC%84%B1%EC%A4%80_%EB%AA%A8%EB%B0%94%EC%9D%BC_%EC%9B%B9_%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C_%EC%9D%B4%EB%A0%A5%EC%84%9C.pdf"
+        }
+      ]
     }
   ]
 }
