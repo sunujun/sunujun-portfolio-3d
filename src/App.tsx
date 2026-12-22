@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Download, Menu, X } from 'lucide-react'
 import { PaperResume } from './PaperResume'
-import { profile } from './profile'
+import { chatRender, profile } from './profile'
 import { runStory } from './story'
 import { stops } from './switchPose'
 
-const chapters = ['소개', '모바일 개발', '웹 개발', '채팅 성능 개선']
+const chapters = ['소개', '다국어 앱 개발', 'AI 코드 검증', '채팅 목록 렌더링']
 const nav = [
   ['experience', '경력'],
   ['projects', '앱 개발 실무'],
+  ['project-agents', 'AI 활용'],
   ['web', '웹 프로젝트'],
   ['skills', '기술과 학력'],
   ['contact', '연락처'],
@@ -120,8 +121,11 @@ function Showreel() {
             React Native로 앱을, React로 웹을 만듭니다.
           </p>
           <div className="socials">
-            <a className="app-link" href="#projects">
+            <a className="case-link" href="#projects">
               앱 개발 실무 <ArrowDownRight size={15} aria-hidden="true" />
+            </a>
+            <a className="case-link" href="#project-agents">
+              AI 코드 검증 <ArrowDownRight size={15} aria-hidden="true" />
             </a>
             <a href={profile.github} target="_blank" rel="noreferrer">
               GitHub <ArrowUpRight size={15} aria-hidden="true" />
@@ -131,44 +135,44 @@ function Showreel() {
             </a>
           </div>
         </div>
-        <article className="beat beat-mobile" aria-label="모바일 프로젝트 소개" inert>
+        <article className="beat beat-mobile" aria-label="헤임달 다국어 앱 개발" inert>
           <div className="kicker">02 &nbsp; / &nbsp; iOS &amp; ANDROID</div>
           <h2>
             Mobile<i>.</i>
           </h2>
-          <h3>앱을 열지 않아도 출퇴근 기록이 남도록.</h3>
+          <h3>15개 언어, 세 가지 입력 방식.</h3>
           <p>
-            지오펜싱과 BLE 비콘으로 사무실 출입을 감지했습니다. 약 20명의 출퇴근 기록을 1년간 대조한 결과
-            누락과 오탐은 0건이었습니다.
+            산업안전 앱 헤임달에 텍스트·음성·카메라 번역을 구현했습니다. 키보드 입력이 어려운 외국인 근로자도
+            말하거나 사진을 찍어 번역할 수 있습니다.
           </p>
-          <a href="#project-beacon">
-            자동 근태 관리 앱 보기 <ArrowDownRight aria-hidden="true" size={18} />
+          <a href="#project-haimdall">
+            헤임달 개발 과정 보기 <ArrowDownRight aria-hidden="true" size={18} />
           </a>
         </article>
-        <article className="beat beat-web" aria-label="웹 개발 소개" inert>
-          <div className="kicker">03 &nbsp; / &nbsp; REACT &amp; TYPESCRIPT</div>
+        <article className="beat beat-ai" aria-label="AI 코드 검증 자동화" inert>
+          <div className="kicker">03 &nbsp; / &nbsp; CLAUDE CODE</div>
           <h2>
-            Web<i>.</i>
+            AI<i>.</i>
           </h2>
-          <h3>스크롤로 조립하는 키보드 스위치.</h3>
+          <h3>팀원 8명이 도입한 코드 검증 자동화.</h3>
           <p>
-            Three.js로 키캡과 스프링, 기판을 만들었습니다. 스크롤 위치에 맞춰 부품을 움직이고 GSAP으로 글자
-            전환 시점을 맞췄습니다.
+            Claude Code에서 구현과 리뷰를 서로 다른 에이전트에 맡겼습니다. 타입 검사나 테스트에 실패하면 구현
+            에이전트가 코드를 고치고 다시 검증합니다.
           </p>
-          <a href="#web">
-            웹 프로젝트 보기 <ArrowDownRight aria-hidden="true" size={18} />
+          <a href="#project-agents">
+            AI 활용 과정 보기 <ArrowDownRight aria-hidden="true" size={18} />
           </a>
         </article>
-        <article className="beat beat-speed" aria-label="채팅 성능 개선" inert>
-          <div className="kicker">04 &nbsp; / &nbsp; REACT NATIVE</div>
-          <h2 aria-label="렌더링 시간 60% 단축">
-            <span data-counter>60</span>
+        <article className="beat beat-speed" aria-label="채팅 목록 렌더링" inert>
+          <div className="kicker">04 &nbsp; / &nbsp; DOUBLEUWORKS</div>
+          <h2 aria-label={`채팅 목록 평균 렌더링 시간 약 ${chatRender.reduction}% 단축`}>
+            {chatRender.reduction}
             <i>%</i>
           </h2>
-          <h3>채팅 렌더링을 20ms에서 8ms로.</h3>
+          <h3>채팅 목록의 렌더링 시간을 줄였습니다.</h3>
           <p>
-            새 메시지가 올 때마다 기존 말풍선까지 다시 그리는 원인을 찾고, 각 말풍선이 필요한 상태만
-            구독하도록 바꿨습니다.
+            전자결재·근태·메일·인사와 실시간 채팅을 개발했습니다. Android 에뮬레이터에서 새 메시지를 추가할 때
+            목록을 렌더링하는 시간이 평균 {chatRender.before}에서 {chatRender.after}로 줄었습니다.
           </p>
           <a href="#project-works">
             DoubleUWorks 자세히 보기 <ArrowDownRight aria-hidden="true" size={18} />

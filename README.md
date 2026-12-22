@@ -4,13 +4,13 @@
 
 React Native로 만든 모바일 앱과 React, TypeScript로 구현한 웹 프로젝트를 소개합니다. 스크롤을 내리면 파란 키캡이 들리고 스프링과 회로 기판이 나타납니다.
 
-- 두 번째 장면에서는 지오펜싱과 BLE 비콘으로 출퇴근을 기록하는 [자동 근태 관리 앱](https://sunujun-portfolio-3d.vercel.app/#project-beacon)을 소개합니다.
-- 세 번째 장면에서는 키보드 스위치의 움직임과 글자 전환을 스크롤에 맞춘 [웹 구현 과정](#구현)을 소개합니다.
-- 마지막에는 [DoubleUWorks](https://sunujun-portfolio-3d.vercel.app/#project-works)의 채팅 렌더링 시간을 20ms에서 8ms로 줄인 과정을 보여 줍니다.
+- 두 번째 장면에서는 [헤임달](https://sunujun-portfolio-3d.vercel.app/#project-haimdall)의 15개 언어 번역 기능을 소개합니다.
+- 세 번째 장면에서는 팀원 8명이 도입한 [AI 코드 검증 절차](https://sunujun-portfolio-3d.vercel.app/#project-agents)를 보여 줍니다.
+- 마지막에는 [DoubleUWorks](https://sunujun-portfolio-3d.vercel.app/#project-works)의 채팅 목록 최적화와 측정 결과를 소개합니다. Android 14 에뮬레이터에서 가상 메시지 100개에 텍스트 1개를 추가할 때 채팅 목록의 평균 렌더링 시간이 27.16ms에서 17.31ms로 줄었습니다. 두 버전을 60회씩 실행해 입력별 React Profiler `actualDuration` 합계를 비교했습니다.
 
 ![코드 기호를 새긴 파란 키캡과 개발자 소개 화면](public/intro.jpg)
 
-하단의 숫자로 장면을 선택하거나 **이력 바로 보기**로 경력과 앱 개발 실무를 확인할 수 있습니다. [웹 프로젝트](https://sunujun-portfolio-3d.vercel.app/#web)에는 컨퍼런스 세션 플래너와 협업 도구 [Fold](https://sunujun-portfolio-3d.vercel.app/#project-fold)를 담았습니다. [기존 이력 포트폴리오](https://sunujun-portfolio.vercel.app/)는 별도 저장소에서 관리합니다.
+하단의 숫자로 장면을 선택하거나 **이력 바로 보기**로 경력과 앱 개발 실무를 확인할 수 있습니다. [웹 프로젝트](https://sunujun-portfolio-3d.vercel.app/#web)에는 코딩 에이전트의 변경을 검증하는 [Proofrun](https://github.com/sunujun/proofrun), 컨퍼런스 세션 플래너와 협업 도구 [Fold](https://sunujun-portfolio-3d.vercel.app/#project-fold)를 담았습니다. [기존 이력 포트폴리오](https://sunujun-portfolio.vercel.app/)는 별도 저장소에서 관리합니다.
 
 ## 성능 개선
 

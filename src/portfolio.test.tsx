@@ -15,8 +15,8 @@ it('renders all public resume essentials without client JavaScript', () => {
     '컴퓨터공학부',
     'React Native',
     'TypeScript',
-    '20ms',
-    '8ms',
+    'Zustand 구독 콜백',
+    '회귀 테스트 4건',
     '15개 언어',
     '8명',
     'github.com/sunujun',
@@ -37,11 +37,75 @@ it('puts mobile experience before web in navigation, projects and skills', () =>
   expect(nav.indexOf('href="#projects"')).toBeLessThan(nav.indexOf('href="#web"'))
   expect(html.indexOf('id="experience"')).toBeLessThan(html.indexOf('id="projects"'))
   expect(html.indexOf('id="projects"')).toBeLessThan(html.indexOf('id="web"'))
-  expect(workProjects.slice(0, 2).map((p) => p.id)).toEqual(['works', 'beacon'])
-  expect(workProjects.at(-1)?.id).toBe('agents')
+  expect(workProjects.slice(0, 3).map((p) => p.id)).toEqual(['haimdall', 'works', 'beacon'])
+  expect(nav.indexOf('href="#project-agents"')).toBeGreaterThan(nav.indexOf('href="#projects"'))
+  expect(nav.indexOf('href="#project-agents"')).toBeLessThan(nav.indexOf('href="#web"'))
   expect(skills.slice(0, 2).map(([group]) => group)).toEqual(['모바일', '네이티브'])
   expect(skills.at(-1)?.[0]).toBe('웹')
   expect(html).toContain('download="오성준_모바일_웹_프론트엔드_이력서.pdf"')
+})
+
+it('shows the AI workflow outside collapsed projects and separates chatbot design from automation', () => {
+  const html = renderToString(<App />)
+  const start = html.indexOf('id="project-agents"')
+  expect(start).toBeGreaterThan(html.indexOf('id="project-mecute"'))
+  expect(start).toBeLessThan(html.indexOf('id="web"'))
+  const story = html.slice(start, html.indexOf('id="web"'))
+  expect(story).not.toContain('<details')
+  for (const text of [
+    'Claude Code',
+    '8명',
+    'CLAUDE.md',
+    'Git Worktree',
+    'ESLint',
+    '재시도',
+    '리뷰',
+    '우수 사례',
+  ])
+    expect(story).toContain(text)
+  expect(html).toContain('챗봇 설계')
+  expect(html).toContain('OpenAI API')
+})
+
+it('keeps production work and deployment details accessible on stable project links', () => {
+  const html = renderToString(<App />)
+  for (const [id, terms] of Object.entries({
+    haimdall: ['15개 언어', '이수', '6종', 'ML Kit'],
+    works: ['전후 30회씩', '100개', 'MMKV', 'FCM'],
+    beacon: ['Three.js', 'Docker', 'Sentry', '4건'],
+  })) {
+    const entry = html.split('id="project-' + id + '"')[1].split('</details>')[0]
+    for (const term of terms) expect(entry).toContain(term)
+  }
+})
+
+it('shows the groupware responsibilities before expanding DoubleUWorks', () => {
+  const html = renderToString(<App />)
+  const entry = html.split('id="project-works"')[1].split('</details>')[0]
+  const [summary, details] = entry.split('</summary>')
+  expect(summary).toContain('그룹웨어')
+  expect(summary).toContain('전자결재·근태·메일·인사')
+  expect(summary).toContain('개발했습니다')
+  expect(details).toContain('날짜·시간 선택기')
+  expect(details).toContain('React Profiler')
+  expect(details).toContain('actualDuration')
+  expect(details).toContain('Android 14 에뮬레이터')
+  expect(details).toContain('60회씩')
+  expect(details).toContain('가상 메시지 100개')
+  expect(details).toContain('27.16ms')
+  expect(details).toContain('17.31ms')
+  expect(details).toContain('Zustand 구독 콜백')
+  expect(details.replaceAll('<!-- -->', '')).toContain('<th scope="row">50건</th><td>50회</td><td>1회</td>')
+})
+
+it('keeps detection, dispatch and attendance reconciliation separate', () => {
+  const html = renderToString(<App />)
+  const beacon = html.split('id="project-beacon"')[1].split('</details>')[0]
+  expect(beacon).toContain('서버에 요청을 보내기 전')
+  expect(beacon).toContain('모의 환경')
+  expect(beacon).toContain('최종 근태 기록')
+  expect(beacon).not.toMatch(/누락과 오탐은 각각 0건|감지 누락 0건/)
+  expect(html).not.toMatch(/20ms|렌더링 시간 60%|시간을 60%/)
 })
 
 it('links to GitHub and Velog in both the hero and contact section', () => {
@@ -57,7 +121,7 @@ it('links to GitHub and Velog in both the hero and contact section', () => {
 it('links every career entry to an existing project and covers every project', () => {
   expect(companies).toHaveLength(4)
   expect(workProjects).toHaveLength(7)
-  expect(projects).toHaveLength(9)
+  expect(projects).toHaveLength(10)
   const ids = projects.map((p) => p.id)
   expect(new Set(ids).size).toBe(projects.length)
   expect(new Set(companies.flatMap((c) => c.projects))).toEqual(new Set(workProjects.map((p) => p.id)))
@@ -84,7 +148,7 @@ it('exports unique anchors, every project title and a download link', () => {
 
 it('includes Fold and preserves the session planner', () => {
   const html = renderToString(<App />)
-  expect(webProjects.map((p) => p.id)).toEqual(['conference', 'fold'])
+  expect(webProjects.map((p) => p.id)).toEqual(['proofrun', 'conference', 'fold'])
   expect(html).toContain('href="#web"')
   expect(html).toContain('웹 프로젝트')
   expect(html).toContain('컨퍼런스 세션 플래너')
@@ -94,19 +158,21 @@ it('includes Fold and preserves the session planner', () => {
   expect(html).not.toMatch(/모바일 앱 개발자|MOBILE APP DEVELOPER|오성준_모바일_앱_개발자/)
 })
 
-it('opens with app experience, presents web skills, and closes with the chat improvement', () => {
+it('features multilingual app work, AI code verification and measured chat rendering', () => {
   const html = renderToString(<App />)
   const intro = html.split('<section id="intro"')[1].split('</section>')[0]
   expect([...intro.matchAll(/<article class="beat beat-([^"]+)"/g)].map((match) => match[1])).toEqual([
     'mobile',
-    'web',
+    'ai',
     'speed',
   ])
   expect(intro).toContain('4년 2개월')
-  expect(intro).toContain('href="#project-beacon"')
-  expect(intro).toContain('href="#web"')
+  expect(intro).toContain('href="#project-haimdall"')
+  expect(intro).toContain('href="#project-agents"')
   expect(intro).toContain('href="#project-works"')
-  expect(intro).toContain('data-counter')
+  expect(intro).toContain('전자결재·근태·메일·인사')
+  expect(intro).toContain('채팅 목록 평균 렌더링 시간 약 36% 단축')
+  expect(intro).toContain('Android 에뮬레이터')
   expect(intro).not.toMatch(/fold/i)
 })
 
@@ -120,4 +186,29 @@ it('keeps Fold and its links inside a regular, closed web project entry', () => 
   expect(fold).toContain('href="https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md"')
   expect(fold).toContain('href="https://github.com/sunujun/fold-workspace"')
   expect(web).not.toContain('127.0.0.1')
+})
+
+it('links AI work to a separate personal project with reproducible, recorded recommendations', () => {
+  const html = renderToString(<App />)
+  const workflow = html.split('id="project-agents"')[1].split('id="web"')[0]
+  expect(workflow).toContain('href="#project-proofrun"')
+  expect(workflow).toContain('개인 프로젝트')
+  expect(companies.flatMap((company) => company.projects)).not.toContain('proofrun')
+  const entry = html.split('id="project-proofrun"')[1].split('id="project-')[0]
+  for (const text of [
+    'Proofrun',
+    'Qwen3',
+    'Python',
+    '137개',
+    '저장 성공',
+    '저장 실패',
+    '로컬에서 미리 실행',
+    '15%',
+    'MLX',
+  ])
+    expect(entry).toContain(text)
+  expect(entry).toContain('href="/proofrun.png"')
+  expect(entry).toContain('href="https://github.com/sunujun/proofrun"')
+  expect(entry).toContain('href="https://github.com/sunujun/proofrun/blob/main/advisor/evaluate.py"')
+  expect(entry).not.toContain('정확도')
 })

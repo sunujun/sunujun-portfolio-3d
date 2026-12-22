@@ -11,6 +11,17 @@ type Artwork = {
 }
 
 const artwork: Record<string, Artwork> = {
+  proofrun: {
+    light: '#253658',
+    dark: '#101622',
+    ink: '#91bbff',
+    glyph: (
+      <g transform="translate(11 15) scale(1.24)" fill="currentColor">
+        <path d="M1 15.6h7.4l4.1 6.1L26 2h7.6L16 28H9.2z" />
+        <path d="M2.8 4h16.7l-4 5.8H0z" />
+      </g>
+    ),
+  },
   fold: {
     light: '#f9f8ff',
     dark: '#d6cfff',

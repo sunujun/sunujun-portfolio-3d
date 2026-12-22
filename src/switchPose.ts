@@ -20,10 +20,6 @@ export const step = (from: number, to: number, p: number) => {
   return a * a * (3 - 2 * a)
 }
 export const stops = [0, 0.29, 0.615, 0.94]
-// Complete the chat counter before the final scene comes to rest.
-export function renderSaving(progress: number) {
-  return Math.round(60 * step(0.818, 0.927, progress))
-}
 export function reading(p: number) {
   return p < 0.15 ? 0 : p < 0.46 ? 1 : p < 0.788 ? 2 : 3
 }

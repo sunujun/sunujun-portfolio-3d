@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react'
 import { ArrowDownRight, ArrowUp, ArrowUpRight, Check, Copy, Download, Github, Plus } from 'lucide-react'
 import {
+  aiProject,
+  appProjects,
   companies,
   profile,
   projectFromHash,
+  chatRender,
   skills,
   webProjects,
   workProjects,
   type Project,
 } from './profile'
+import { ProofrunDemo } from './ProofrunDemo'
 import { ProjectIcon } from './ProjectIcon'
 import { Planner } from './PlannerDemo'
 import './paper.css'
@@ -96,15 +100,80 @@ function CaseStudy({ item, group }: { item: Project; group: 'projects' | 'web' }
           </a>
         )}
         {isPlanner && <Planner />}
-        <h4>맡은 일</h4>
+        <h4>{item.workLabel ?? '맡은 일'}</h4>
         <p className="paper-prose">{item.work}</p>
-        <h4>결과</h4>
+        {item.id === 'proofrun' && <ProofrunDemo />}
+        {item.readCounts && (
+          <div className="read-check">
+            <figure className="render-times">
+              <figcaption>
+                메시지 1건당 평균 렌더링 시간 <strong>약 {chatRender.reduction}% 단축</strong>
+              </figcaption>
+              <div>
+                <span>개선 전</span>
+                <i aria-hidden="true" />
+                <b>{chatRender.before}</b>
+              </div>
+              <div>
+                <span>개선 후</span>
+                <i aria-hidden="true" style={{ width: 100 - chatRender.reduction + '%' }} />
+                <b>{chatRender.after}</b>
+              </div>
+            </figure>
+            <p className="check-note">
+              Android 14 에뮬레이터에서 각 버전의 채팅 목록을 따로 실행했습니다. 가상 메시지 100개에 텍스트
+              1개를 추가하는 과정을 버전별로 60회씩 반복했습니다. 입력 한 건마다 React Profiler의
+              actualDuration을 합산해 평균을 냈습니다. 통신과 네이티브 화면 표시 시간은 제외했습니다.
+            </p>
+            <h4>여러 메시지의 읽음 상태를 한 번에 갱신</h4>
+            <p className="paper-prose">
+              읽음 정보가 한꺼번에 도착해도 메시지마다 상태를 갱신하고 있었습니다. 한 이벤트에 담긴 변경을
+              모아 Zustand 스토어에 한 번만 반영하도록 바꿨습니다.
+            </p>
+            <table>
+              <caption>읽음 이벤트 1건당 Zustand 구독 콜백 호출 횟수</caption>
+              <thead>
+                <tr>
+                  <th scope="col">변경 메시지</th>
+                  <th scope="col">개선 전</th>
+                  <th scope="col">개선 후</th>
+                </tr>
+              </thead>
+              <tbody>
+                {item.readCounts.map(({ messages, before, after }) => (
+                  <tr key={messages}>
+                    <th scope="row">{messages}건</th>
+                    <td>{before}회</td>
+                    <td>{after}회</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="check-note">
+              변경 전후 코드를 로컬에서 재검증했습니다. 대화방에 가상 메시지 100개를 넣고 각 조건을 전후
+              30회씩 반복했습니다. 매번 최종 읽음 값이 일치했고 다른 대화방의 값은 유지됐습니다. 측정 대상은
+              스토어 구독 콜백입니다.
+            </p>
+          </div>
+        )}
+        {item.operation && (
+          <>
+            <h4>{item.operation.title}</h4>
+            <p className="paper-prose">{item.operation.text}</p>
+          </>
+        )}
+        <h4>{item.resultLabel ?? '결과'}</h4>
         <p className="paper-prose">{item.result}</p>
         <ul className="paper-tools" aria-label="사용 기술">
           {item.tags.map((tag) => (
             <li key={tag}>{tag}</li>
           ))}
         </ul>
+        {item.service && (
+          <a className="paper-source" href={item.service} target="_blank" rel="noopener noreferrer">
+            {item.title} 서비스 소개 <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        )}
         {isPlanner && (
           <a
             className="paper-source"
@@ -143,13 +212,15 @@ function CaseStudy({ item, group }: { item: Project; group: 'projects' | 'web' }
 
 function SelectedWork() {
   useEffect(() => {
-    function followProject() {
+    function followProject(event?: HashChangeEvent) {
       const item = projectFromHash(location.hash)
       if (!item) return
       const target = document.getElementById('project-' + item.id)
-      if (!(target instanceof HTMLDetailsElement)) return
-      target.open = true
-      target.querySelector('summary')?.focus({ preventScroll: true })
+      if (!target) return
+      if (target instanceof HTMLDetailsElement) {
+        target.open = true
+        if (event) target.querySelector('summary')?.focus({ preventScroll: true })
+      }
       target.scrollIntoView({ block: 'start', behavior: 'instant' })
     }
     followProject()
@@ -158,23 +229,63 @@ function SelectedWork() {
   }, [])
 
   return (
-    <section className="paper-grid" aria-label="프로젝트">
-      <div className="paper-side">
-        <Chapter title="Projects" label="프로젝트" />
-      </div>
-      <div>
-        <section id="projects" aria-label="앱 개발 실무">
-          <h3 className="paper-category">앱 개발 실무</h3>
-          {workProjects.map((item) => (
+    <>
+      <section id="projects" className="paper-grid" aria-label="앱 개발 실무">
+        <div className="paper-side">
+          <Chapter title="Apps" label="앱 개발 실무" />
+        </div>
+        <div>
+          {appProjects.map((item) => (
             <CaseStudy key={item.id} item={item} group="projects" />
           ))}
-        </section>
-        <section id="web" aria-label="웹 프로젝트">
-          <h3 className="paper-category">웹 프로젝트</h3>
+        </div>
+      </section>
+      <AiWorkflow />
+      <section id="web" className="paper-grid" aria-label="웹 프로젝트">
+        <div className="paper-side">
+          <Chapter title="Web" label="웹 프로젝트" />
+        </div>
+        <div>
           {webProjects.map((item) => (
             <CaseStudy key={item.id} item={item} group="web" />
           ))}
-        </section>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function AiWorkflow() {
+  return (
+    <section id="project-agents" className="paper-grid paper-ai" aria-label={aiProject.title}>
+      <div className="paper-side">
+        <Chapter title="AI" label="AI 활용" />
+      </div>
+      <div>
+        <p className="paper-time">더블티 &nbsp; / &nbsp; {aiProject.period}</p>
+        <h3>{aiProject.headline}</h3>
+        <p className="paper-prose">{aiProject.summary}</p>
+        <ol>
+          {aiProject.steps.map(({ title, text }, i) => (
+            <li key={title}>
+              <span aria-hidden="true">0{i + 1}</span>
+              <div>
+                <h4>{title}</h4>
+                <p className="paper-prose">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="paper-result">
+          <Check size={19} strokeWidth={2.5} aria-hidden="true" />
+          {aiProject.result}
+        </p>
+        <a className="proofrun-jump" href="#project-proofrun">
+          <span>개인 프로젝트</span>
+          <strong>
+            Proofrun에서 AI 추천 비교하기 <ArrowDownRight aria-hidden="true" size={18} />
+          </strong>
+        </a>
       </div>
     </section>
   )

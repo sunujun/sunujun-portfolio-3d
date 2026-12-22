@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { poseAt, reading, renderSaving, stops } from './switchPose'
+import { poseAt, reading, stops } from './switchPose'
 describe('scroll-driven key switch', () => {
   it('opens once on the right, travels to the left, then comes together again', () => {
     expect(poseAt(0).spread).toBe(0)
@@ -26,10 +26,7 @@ describe('scroll-driven key switch', () => {
   })
 })
 
-it('reveals the measured chat improvement during the final scene, including reverse scroll', () => {
-  expect(renderSaving(stops[1])).toBe(0)
-  expect(renderSaving(0.87)).toBeGreaterThan(0)
-  expect(renderSaving(stops[2])).toBe(0)
-  expect(renderSaving(stops[3])).toBe(60)
-  expect(renderSaving(0.8)).toBe(0)
+it('maps all scene links to their respective chapters in both directions', () => {
+  expect(stops.map(reading)).toEqual([0, 1, 2, 3])
+  expect([...stops].reverse().map(reading)).toEqual([3, 2, 1, 0])
 })

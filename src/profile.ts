@@ -8,6 +8,13 @@ export const profile = {
   resume: '/seongjun-oh-resume.pdf',
 }
 
+// Android 14 emulator, a single text message appended to 100. Two runs of 30 per version.
+export const chatRender = {
+  before: '27.16ms',
+  after: '17.31ms',
+  reduction: 36,
+} as const
+
 export type Project = {
   id: string
   title: string
@@ -15,14 +22,38 @@ export type Project = {
   period: string
   headline: string
   summary: string
+  workLabel?: string
   work: string
+  readCounts?: { messages: number; before: number; after: number }[]
+  resultLabel?: string
   result: string
   tags: string[]
+  service?: string
+  operation?: { title: string; text: string }
   preview?: { src: string; alt: string; width: number; height: number }
   links?: { primary: { label: string; href: string }; source: string }
 }
 
 export const webProjects: Project[] = [
+  {
+    id: 'proofrun',
+    title: 'Proofrun',
+    label: 'AI 코드 검증 도구',
+    period: '개인 프로젝트 · 2026.12',
+    headline: '코딩 에이전트가 고친 코드를 테스트하고, 로컬 AI가 다음 점검 항목을 추천합니다.',
+    summary:
+      '테스트가 전부 통과해도 어제보다 하나가 줄었다면 확인이 필요합니다. 최근 커밋과 작업 폴더에서 테스트를 각각 실행해 새로 실패한 항목과 사라진 항목을 구분했습니다. 에이전트가 문제를 재현할 수 있게 실행 명령과 비교 결과를 한 문서에 담았습니다.',
+    workLabel: '로컬 AI에 맡긴 역할',
+    work: '통과 여부는 Python 코드로 판정하고, 다음 점검 항목은 Qwen3가 고르도록 했습니다. 기능 테스트가 실패하면 성능 경고는 빼고 실패 정보만 전달합니다. 선택지 순서가 추천에 미치는 영향을 줄이기 위해 네 후보의 순서를 바꿔 네 번 채점하고 평균을 냈습니다.',
+    resultLabel: '오류를 주입해 검증한 결과',
+    result:
+      'Fold의 임시 사본에서 가상 스크롤 설정을 바꿔 카드 55개가 한꺼번에 그려지게 했습니다. 테스트 137개 중 ‘렌더링한 카드가 40개 미만인지’ 확인하는 한 건이 실패했습니다. 설정을 되돌리자 137개 모두 통과했습니다.',
+    tags: ['Python', 'FastAPI', 'PostgreSQL', 'Qwen3', 'MLX', 'Playwright'],
+    links: {
+      primary: { label: '실행 화면 보기', href: '/proofrun.png' },
+      source: 'https://github.com/sunujun/proofrun',
+    },
+  },
   {
     id: 'conference',
     title: '컨퍼런스 세션 플래너',
@@ -64,58 +95,82 @@ export const webProjects: Project[] = [
   },
 ]
 
-export const workProjects: Project[] = [
+export const appProjects: Project[] = [
+  {
+    id: 'haimdall',
+    title: '헤임달',
+    label: '산업안전 교육',
+    period: '2025.07 — 2025.11',
+    headline: '텍스트·음성·사진 번역을 15개 언어로 지원했습니다.',
+    summary:
+      '현장에서는 낯선 언어를 키보드로 입력하기 어려웠습니다. 말하거나 안내문을 촬영해 번역할 수 있도록 Papago API와 ML Kit 문자 인식을 연결했습니다.',
+    work: '운영체제마다 음성 인식률이 달라 iOS용 브리지를 Swift로 직접 작성하고 Android 모듈을 개선했습니다. 기기 언어를 자동으로 감지하되, 사용자가 앱에서 바꾼 언어를 우선하도록 했습니다.',
+    operation: {
+      title: '영상 이어 보기와 교육 이수',
+      text: '이어 보기에는 마지막 재생 위치가 필요하지만, 교육 이수에는 실제로 본 구간이 중요했습니다. 시청 구간을 따로 기록해 서버가 이수 여부를 판정하도록 하고, 아직 보지 않은 구간으로 건너뛰는 동작을 제한했습니다.',
+    },
+    resultLabel: '빌드 자동화와 배포',
+    result:
+      '개발·검증·운영 환경별로 설정을 분리하고 빌드를 자동화했습니다. iOS와 Android 각 3종씩, 총 6종의 빌드와 배포를 혼자 맡았습니다.',
+    tags: ['React Native', 'Swift', 'Kotlin', 'ML Kit', 'Papago', 'i18next'],
+    service: 'https://www.doublt.com/solution/haimdall/service',
+  },
   {
     id: 'works',
     title: 'DoubleUWorks',
-    label: '협업 메신저',
+    label: '모바일 그룹웨어',
     period: '2025.12 — 2026.03',
-    headline: '채팅 렌더링 시간을 20ms에서 8ms로 줄였습니다.',
+    headline: '전자결재·근태·메일·인사 기능과 실시간 채팅을 개발했습니다.',
     summary:
-      '새 메시지가 올 때마다 대화창의 기존 말풍선까지 다시 그려졌습니다. React Profiler로 메시지 수신 전후를 비교해 각 말풍선이 필요 이상의 상태를 구독하는 지점을 찾았습니다.',
-    work: 'Zustand에서 각 말풍선이 구독하는 상태를 나누고, 부모가 전달하는 함수의 참조를 고정했습니다. 앱을 완전히 종료한 뒤 알림을 눌러도 올바른 대화방이 열리도록 화면 전환 시점도 조정했습니다.',
+      '전자결재와 일정 화면에서 자주 쓰는 날짜·시간 선택기를 iOS와 Android에 각각 직접 구현했습니다. iOS 다크 모드의 색상 문제와 Android의 화면 여백 차이를 네이티브 모듈에서 처리해 React Native에서는 같은 방식으로 사용할 수 있게 했습니다.',
+    workLabel: '새 메시지가 오면 기존 말풍선까지 다시 그려졌습니다',
+    work: '텍스트 한 줄이 올 때마다 대화방의 사진과 영상 목록을 다시 만들고 있었습니다. 이 목록을 참조하는 함수까지 바뀌면서 React.memo를 적용한 말풍선도 다시 그려졌습니다. 사진과 영상 목록은 사용자가 미디어를 누를 때 만들고, 메시지 묶음 정보는 ref로 읽어 renderItem을 재사용하도록 바꿨습니다.',
+    readCounts: [
+      { messages: 1, before: 1, after: 1 },
+      { messages: 10, before: 10, after: 1 },
+      { messages: 50, before: 50, after: 1 },
+    ],
+    operation: {
+      title: '앱이 꺼진 상태에서 알림을 눌렀을 때',
+      text: 'FCM 알림을 누르면 간혹 대화방이 열리지 않았습니다. 로그를 대조해 보니 화면 이동 요청이 내비게이션 초기화보다 빨랐습니다. 채팅방 ID를 MMKV에 저장했다가 초기화가 끝나면 해당 대화방을 한 번만 열도록 고쳤습니다.',
+    },
+    resultLabel: '테스트와 문서 자동화',
     result:
-      '같은 기기와 빌드, 같은 메시지 데이터에서 평균 렌더링 시간이 60% 줄었습니다. 메시지 수정·삭제·읽음 표시가 필요한 순간에만 다시 그려지는지 확인했습니다.',
-    tags: ['React Native', 'Zustand', 'Socket.IO', 'FCM', 'Jest'],
+      '전자결재·일정·채팅 화면에 단위·통합 테스트를 작성했습니다. 테스트를 실행할 때마다 명세 문서도 자동으로 갱신되도록 했습니다.',
+    tags: ['React Native', 'Zustand', 'Socket.IO', 'FCM', 'MMKV', 'Jest'],
+    service: 'https://www.doublt.com/solution/doublt-works/service',
   },
   {
     id: 'beacon',
     title: '자동 근태 관리 앱',
-    label: '위치 기반 서비스',
-    period: '2025.01 — 2025.06',
-    headline: '약 20명이 1년간 사용한 자동 출퇴근 기록에서 누락과 오탐이 없었습니다.',
+    label: '실내 위치 시각화',
+    period: '초기 개발 2025.01 — 2025.06 · 장애 관련 코드 수정 2026.03 — 04',
+    headline: '출퇴근을 자동으로 기록하고 실내 위치를 웹과 앱에서 3D로 시각화했습니다.',
     summary:
-      '건물 주변에 도착한 사람과 실제로 사무실에 들어온 사람을 구분해야 했습니다. 앱이 백그라운드에 있을 때도 직원이 출퇴근 버튼을 누를 필요가 없어야 했습니다.',
-    work: '지오펜싱으로 건물 출입 시점을 확인하고 BLE 비콘으로 실내 위치를 판정했습니다. Android는 스캔과 재시작을 처리하는 네이티브 모듈 5개를 작성하고 iOS는 Core Location으로 구현했습니다.',
+      '앱을 열지 않아도 출퇴근을 기록할 수 있도록 설계부터 운영까지 단독으로 맡았습니다. 지오펜싱으로 회사 반경 100m 진입과 이탈을 감지하고, 건물 안에서는 BLE 비콘 신호 세기로 위치를 추정했습니다.',
+    work: '재부팅 직후와 절전 모드에도 스캔이 이어지도록 Android 네이티브 모듈 5개를 작성하고 iOS에서는 Core Location을 활용했습니다. 실내 위치는 Three.js로 시각화했습니다. 웹은 Docker 설정을 작성해 빌드하고 서버에 직접 배포해 동작을 확인했습니다.',
+    operation: {
+      title: '감지한 출입 이벤트가 서버에 도착하지 않은 이유',
+      text: '인증 오류로 사용자 정보가 비워진 상태에서 비콘 이벤트가 들어오면, 백그라운드 작업이 로그를 만들다가 중단됐습니다. 서버에 요청을 보내기 전이었습니다. 이 조건을 재현해 사용자 정보 처리 방식을 고치고 Sentry에 실패한 단계를 남겼습니다.',
+    },
+    resultLabel: '검증 범위',
     result:
-      '약 20명의 1년간 기록을 실제 출퇴근과 전수 대조한 결과 누락과 오탐은 0건이었습니다. 백그라운드 작업의 실패도 추적할 수 있도록 Sentry와 회귀 테스트를 도입했습니다.',
-    tags: ['BLE', 'Geofencing', 'Kotlin', 'Core Location', 'Sentry'],
-  },
-  {
-    id: 'haimdall',
-    title: '헤임달',
-    label: '산업 안전보건',
-    period: '2025.07 — 2025.11',
-    headline: '텍스트·음성·카메라 입력으로 15개 언어를 지원합니다.',
-    summary:
-      '산업 현장에서 일하는 외국인 근로자가 익숙한 언어로 안전 교육을 들을 수 있어야 했습니다. 키보드 입력이 어려운 상황과 운영체제마다 다른 음성 인식 품질도 고려했습니다.',
-    work: '텍스트 번역과 음성 인식, 카메라 문자 인식을 한 화면에서 쓸 수 있게 연결했습니다. iOS와 Android에 음성 인식 및 PDF 모듈을 구현하고, 실제로 재생한 구간을 기록해 교육을 이어 볼 수 있게 했습니다.',
-    result:
-      '세 가지 입력 방식 모두 15개 언어를 지원합니다. 개발·검증·운영 환경과 두 운영체제를 조합한 6가지 빌드의 배포를 맡았습니다.',
-    tags: ['Swift', 'Kotlin', 'ML Kit', 'Papago', 'i18next'],
+      '지오펜스 처리에서도 비슷한 문제가 있어 로그인 여부와 진입·이탈을 조합한 회귀 테스트 4건을 추가했습니다. 모의 환경에서 각 경우에 예외 없이 로그 전송 함수를 호출하는지 확인했습니다. 실제 출퇴근 내역과 최종 근태 기록은 별도로 대조했습니다.',
+    tags: ['BLE', 'Kotlin', 'Core Location', 'Sentry', 'Three.js', 'Docker'],
   },
   {
     id: 'jikgu',
     title: 'JikguRound',
     label: 'B2B 커머스',
     period: '2026.02 — 2026.06',
-    headline: '구매자와 공급자가 하나의 앱에서 견적을 주고받습니다.',
+    headline: '구매자의 요청서와 공급자의 제안서를 같은 거래의 채팅방으로 연결했습니다.',
     summary:
-      '구매자는 요청서를 작성하고 공급자는 제안서를 보냅니다. 각자 다른 화면에서 출발해도 같은 거래의 채팅방과 진행 상태로 이어져야 했습니다.',
-    work: '요청과 제안, 매칭, 채팅의 상태를 나누고 거래에 진입한 경로를 공통 형식으로 정리했습니다. 구매자가 로그인 후 하려던 행동을 이어갈 수 있게 하고, 공급사 단위로 결제하는 장바구니도 구현했습니다.',
+      '거래에 참여한 두 사람이 서로 다른 화면에서 대화를 시작해도 같은 채팅방과 진행 상태를 볼 수 있어야 했습니다. 요청서와 제안서의 유형과 ID를 공통 형식으로 전달하도록 정리했습니다.',
+    work: '로그인이 필요한 경우 인증 직후 사용자가 하려던 작업을 이어서 실행하도록 했습니다. 토큰이 만료돼 요청이 한꺼번에 몰릴 때는 대기열을 두고 한 번만 갱신했습니다.',
     result:
-      '두 회원 유형을 하나의 코드베이스로 운영했습니다. 공통 디자인 시스템을 설계하고 디자이너와 함께 OKLCH 색상 규칙을 정해 라이트·다크 모드의 명도를 맞췄습니다.',
+      '구매자와 공급자 화면을 한 앱에서 운영했습니다. 공통 디자인 시스템을 설계하고 디자이너와 OKLCH 색상 규칙을 정해 라이트·다크 모드의 밝기를 맞췄습니다.',
     tags: ['React Native', 'TypeScript', 'OKLCH', 'WebView'],
+    service: 'https://www.doublt.com/solution/jikguround/service',
   },
   {
     id: 'moji',
@@ -142,21 +197,32 @@ export const workProjects: Project[] = [
     result: '다국어 환경을 적용하고 Jenkins와 GitLab으로 빌드를 자동화해 양대 스토어 출시까지 이어갔습니다.',
     tags: ['React Native', 'Reanimated', 'Gesture Handler', 'Jenkins'],
   },
-  {
-    id: 'agents',
-    title: 'AI 코딩 워크플로우',
-    label: '개발 환경',
-    period: '2025.08 — 2026.06',
-    headline: '팀원 8명이 함께 쓰는 AI 코드 작성·검증 절차를 만들었습니다.',
-    summary:
-      '개발자마다 AI에 전달하는 프로젝트 설명과 작업 규칙이 달라서 같은 기능을 요청해도 결과가 제각각이었습니다.',
-    work: '프로젝트 구조와 코드 작성 규칙을 공통 문서로 정리했습니다. 요구사항 분석, 구현, 테스트와 리뷰를 나누고 Git Worktree에서 병렬로 작업하게 했습니다. 타입 검사나 테스트에 실패한 코드는 수정 단계로 돌아가도록 구성했습니다.',
-    result:
-      '팀원 8명이 실무에 도입했습니다. 도입 후 코드 리뷰에서 컨벤션 위반 지적은 0회였고, 개발팀 간담회에서 우수 사례로 선정됐습니다.',
-    tags: ['Claude Code', 'Git Worktree', 'TypeScript', 'ESLint'],
-  },
 ]
 
+export const aiProject = {
+  id: 'agents',
+  title: 'AI 코드 검증 자동화',
+  period: '2025.08 — 2026.06',
+  headline: '팀원 8명이 도입한 AI 코드 검증 절차',
+  summary:
+    'Claude Code로 작업할 때마다 팀원들이 프로젝트 구조와 코딩 규칙을 다시 설명하고 있었습니다. 공통 지침을 CLAUDE.md에 정리하고, 생성된 코드가 팀의 기준을 따르는지 자동으로 검사하도록 했습니다.',
+  steps: [
+    {
+      title: '작업 분리',
+      text: '요구사항을 작은 작업으로 나눴습니다. 에이전트들이 각자 코드를 수정할 수 있도록 Git Worktree로 작업 공간을 분리했습니다.',
+    },
+    {
+      title: '코드 검사와 재시도',
+      text: '타입 검사, ESLint, 테스트 중 하나라도 실패하면 구현 에이전트가 코드를 고친 뒤 다시 검사합니다. 같은 오류로 수정이 무한히 반복되지 않게 재시도 횟수를 제한했습니다.',
+    },
+    {
+      title: '코드 리뷰',
+      text: '구현과 리뷰를 서로 다른 에이전트에 맡겼습니다. 팀원들이 바로 적용해 볼 수 있도록 실제 작업 예시와 사용 가이드를 공유했습니다.',
+    },
+  ],
+  result: '개발팀 간담회 우수 사례 선정',
+}
+export const workProjects = [...appProjects, aiProject]
 export const projects = [...workProjects, ...webProjects]
 export const companies = [
   {
@@ -164,8 +230,9 @@ export const companies = [
     position: '모바일 개발자 · 연구원',
     dates: '2025.01 — 2026.06',
     duration: '1년 6개월',
-    description: '근태 관리, 산업 안전, 그룹웨어, B2B 커머스 앱을 개발하고 팀의 AI 개발 환경을 구축했습니다.',
-    projects: ['works', 'beacon', 'haimdall', 'jikgu', 'agents'],
+    description:
+      '그룹웨어 앱 더블유웍스에서 전자결재·근태·메일·인사와 실시간 채팅을 개발했습니다. 산업안전 교육과 B2B 커머스 앱도 맡았고, Three.js로 웹과 앱에 실내 위치를 시각화했습니다. 팀원 8명이 도입한 AI 코드 검증 절차를 설계했습니다.',
+    projects: ['haimdall', 'works', 'beacon', 'jikgu', 'agents'],
   },
   {
     name: '더블유쓰리컴퍼니',
@@ -198,7 +265,10 @@ export const skills = [
   ['네이티브', 'Swift', 'Kotlin', 'BLE', 'Core Location'],
   ['상태·통신', 'Zustand', 'React Query', 'Socket.IO', 'Firebase'],
   ['테스트·배포', 'Vitest', 'Jest', 'Sentry', 'Jenkins', 'Vercel'],
-  ['웹', 'React', 'TypeScript', 'JavaScript', 'React Router', 'Vite'],
+  ['개발 자동화', 'Claude Code', 'Git Worktree', 'TypeScript', 'ESLint'],
+  ['AI 도구 개발', 'Python', 'FastAPI', 'PostgreSQL', 'Qwen3', 'MLX'],
+  ['챗봇 설계', 'Gemini API', 'Claude API', 'OpenAI API'],
+  ['웹', 'React', 'Next.js', 'TypeScript', 'Three.js', 'Docker'],
 ]
 export function projectFromHash(hash: string) {
   return projects.find((item) => hash === '#project-' + item.id)

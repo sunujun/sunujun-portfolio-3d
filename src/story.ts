@@ -1,6 +1,6 @@
 import { gsap } from 'gsap'
 import Lenis from 'lenis'
-import { clamp, poseAt, reading, renderSaving, step, stops } from './switchPose'
+import { clamp, poseAt, reading, step, stops } from './switchPose'
 import { followScroll, mobileLayout, onTouch } from './motionBudget'
 import type { createStudio } from './Studio'
 type Studio = ReturnType<typeof createStudio>
@@ -19,8 +19,7 @@ export function runStory(root: HTMLElement) {
     ground = find('.ground'),
     ribbon = find('.ribbon')
   const hero = find('.hero-copy'),
-    next = find('.scroll-prompt'),
-    counter = find('[data-counter]')
+    next = find('.scroll-prompt')
   const articles = [...pin.querySelectorAll<HTMLElement>('.beat')]
   const ticks = [...pin.querySelectorAll<HTMLButtonElement>('.tick')]
   const controller = new AbortController(),
@@ -167,10 +166,6 @@ export function runStory(root: HTMLElement) {
       setInteractive(article, v)
       actions[i].progress(v)
     })
-    if (c > 0) {
-      const count = String(renderSaving(p))
-      if (counter.textContent !== count) counter.textContent = count
-    }
     ribbon.style.opacity = String(0.115 * step(0.096, 0.17, p) * (1 - step(0.735, 0.83, p)))
     if (p > 0.096 && p < 0.83) ribbon.style.transform = 'translate3d(' + -p * 33 + '%,0,0)'
     const g = ground.style

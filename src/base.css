@@ -336,7 +336,7 @@ a:focus-visible {
 .socials {
   display: flex;
   align-items: center;
-  gap: 1.58em;
+  gap: clamp(12px, 2vw, 28px);
   margin-top: clamp(16px, 2.5svh, 35px);
 }
 .socials a,
@@ -355,13 +355,13 @@ a:focus-visible {
 .to-paper svg {
   transition: transform 0.24s ease;
 }
-.socials .app-link {
+.socials .case-link {
   color: var(--blue);
 }
-.socials a:not(.app-link):hover svg {
+.socials a:not(.case-link):hover svg {
   transform: translate(2px, -2px);
 }
-.socials .app-link:hover svg,
+.socials .case-link:hover svg,
 .beat a:hover svg,
 .to-paper:hover svg {
   transform: translate(3px, 3px);
@@ -401,7 +401,7 @@ a:focus-visible {
   border-bottom: 1px solid currentColor;
   gap: 0.77em;
 }
-.beat-web {
+.beat-ai {
   left: auto;
   right: var(--edge);
   color: #101a2a;
@@ -409,13 +409,14 @@ a:focus-visible {
 .beat-mobile h2 {
   font-size: min(12.3vw, 22svh, 235px);
 }
-.beat-web h2 i {
+.beat-ai h2 i {
   color: var(--blue);
 }
 .beat-speed h2 i {
   color: #92aaff;
 }
 .beat-speed h2 {
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.022em;
 }
@@ -580,7 +581,7 @@ a:focus-visible {
   }
   .socials {
     margin-top: 1.3svh;
-    gap: 1.28em;
+    gap: clamp(10px, 3.5vw, 24px);
   }
   .socials a,
   .beat a {
@@ -856,6 +857,19 @@ a:focus-visible {
   }
   .kicker {
     font-size: 9px;
+  }
+}
+@media (max-width: 380px), (min-width: 520px) and (max-width: 735px) and (max-height: 499px) {
+  .socials {
+    justify-content: space-between;
+    max-width: 310px;
+    gap: 6px;
+  }
+  .socials a {
+    font-size: 13px;
+  }
+  .socials svg {
+    display: none;
   }
 }
 @media (max-height: 580px) and (max-width: 519px) {

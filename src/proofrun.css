@@ -1,0 +1,124 @@
+.proofrun-jump,
+.proofrun-demo {
+  --proof-accent: var(--blue);
+  --proof-line: var(--rule);
+  --proof-note: var(--quiet);
+}
+.proofrun-jump {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.15em 1em;
+  margin-top: 1.75em;
+  padding: 1em 0;
+  border-block: 1px solid var(--proof-line);
+  text-decoration: none;
+  color: var(--ink);
+}
+.proofrun-jump span,
+.proofrun-foot {
+  font-size: 0.875em;
+  color: var(--proof-note);
+}
+.proofrun-jump strong,
+.proofrun-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  font-weight: 700;
+}
+.proofrun-jump svg,
+.proofrun-foot a,
+.proofrun-jump:hover strong {
+  color: var(--proof-accent);
+}
+.proofrun-jump svg {
+  flex-shrink: 0;
+}
+.proofrun-foot a:hover,
+.proofrun-jump:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+.proofrun-demo {
+  margin: 1.6em 0;
+  border-block: 1px solid var(--proof-line);
+  padding: 1.25em 0;
+  line-height: 1.55;
+  color: var(--ink);
+  font-size: 0.96em;
+}
+.proofrun-demo figcaption {
+  font-size: 1.08em;
+  font-weight: 700;
+  letter-spacing: -0.027em;
+}
+.proofrun-options {
+  display: flex;
+  margin-top: 0.5em;
+  gap: 1.25em;
+  border-bottom: 1px solid var(--proof-line);
+}
+.proofrun-options button {
+  padding: 0.6em 0.1em;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--proof-note);
+  cursor: pointer;
+}
+.proofrun-options button:hover,
+.proofrun-options [aria-pressed='true'] {
+  color: var(--proof-accent);
+}
+.proofrun-options [aria-pressed='true'] {
+  border-color: currentColor;
+}
+.proofrun-demo dl {
+  margin-block: 1.25em;
+}
+.proofrun-demo dl div {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  gap: 0.8em;
+}
+.proofrun-demo dl div + div {
+  margin-top: 0.65em;
+}
+.proofrun-demo dt {
+  color: var(--proof-note);
+  font-size: 0.93em;
+}
+.proofrun-demo dd {
+  margin: 0;
+}
+.proofrun-choice {
+  display: grid;
+  font-weight: 700;
+}
+.proofrun-choice span {
+  grid-area: 1 / 1;
+}
+.proofrun-choice [aria-hidden='true'] {
+  visibility: hidden;
+}
+.proofrun-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45em 1em;
+}
+@media (max-width: 700px) {
+  .proofrun-demo dl div {
+    grid-template-columns: 1fr;
+    gap: 0.16em;
+  }
+  .proofrun-demo dl div + div {
+    margin-top: 1em;
+  }
+}
