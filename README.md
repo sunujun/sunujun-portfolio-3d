@@ -10,7 +10,15 @@ React Native로 만든 모바일 앱과 React, TypeScript로 구현한 웹 프�
 
 ![코드 기호를 새긴 파란 키캡과 개발자 소개 화면](public/intro.jpg)
 
-하단의 숫자로 장면을 선택하거나 **이력 바로 보기**로 경력과 앱 개발 실무를 확인할 수 있습니다. [웹 프로젝트](https://sunujun-portfolio-3d.vercel.app/#web)에는 코딩 에이전트의 변경을 검증하는 [Proofrun](https://github.com/sunujun/proofrun), 컨퍼런스 세션 플래너와 협업 도구 [Fold](https://sunujun-portfolio-3d.vercel.app/#project-fold)를 담았습니다. [기존 이력 포트폴리오](https://sunujun-portfolio.vercel.app/)는 별도 저장소에서 관리합니다.
+하단의 숫자로 장면을 선택하거나 **이력 바로 보기**로 경력과 앱 개발 실무를 확인할 수 있습니다. [웹 프로젝트](https://sunujun-portfolio-3d.vercel.app/#web)에서 [Framepick](https://sunujun-portfolio-3d.vercel.app/#project-framepick)의 화면 분류 결과와 [Proofrun](https://sunujun-portfolio-3d.vercel.app/#project-proofrun)의 AI 점검 항목 추천을 비교해 볼 수 있습니다. 컨퍼런스 세션 플래너와 협업 도구 [Fold](https://sunujun-portfolio-3d.vercel.app/#project-fold)도 같은 섹션에 있습니다. [기존 이력 포트폴리오](https://sunujun-portfolio.vercel.app/)는 별도 저장소에서 관리합니다.
+
+## Framepick에서 계산기와 필터를 구분한 방법
+
+계산기에 입력하는 대출 금액과 상품 목록에서 고르는 가격대는 둘 다 숫자입니다. 화면을 분석할 때 입력란만 세면 대출 금액도 독립된 설정으로 잡혔습니다. 그래서 제목과 입력 항목의 관계를 학습하고, 네트워크를 차단한 브라우저에서 선택 상태나 패널이 실제로 달라지는지도 확인했습니다.
+
+계산·검색·필터 화면을 많이 포함한 두 번째 표본 50곳을 같은 캡처로 다시 비교했습니다. 설정 후보의 오탐은 8건에서 4건으로 줄었고 누락은 4건 그대로였습니다. 이 결과는 검토 후보에만 반영했고 자동 분류는 유지했습니다. 별도로 처음 보는 32장에서도 계산·변환 도구의 오탐이 14곳 중 6곳에서 2곳으로 줄었습니다. 단일 검색을 설정으로 분류한 사례는 여전히 1건 남았습니다.
+
+[실험 기록과 모델 선택 근거](https://github.com/sunujun/framepick/blob/main/docs/decisions.md) · [Framepick 소스](https://github.com/sunujun/framepick) · [Proofrun 소스](https://github.com/sunujun/proofrun)
 
 ## 성능 개선
 

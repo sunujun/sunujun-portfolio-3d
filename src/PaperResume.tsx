@@ -12,6 +12,7 @@ import {
   workProjects,
   type Project,
 } from './profile'
+import { FramepickDemo } from './FramepickDemo'
 import { ProofrunDemo } from './ProofrunDemo'
 import { ProjectIcon } from './ProjectIcon'
 import { Planner } from './PlannerDemo'
@@ -102,6 +103,7 @@ function CaseStudy({ item, group }: { item: Project; group: 'projects' | 'web' }
         {isPlanner && <Planner />}
         <h4>{item.workLabel ?? '맡은 일'}</h4>
         <p className="paper-prose">{item.work}</p>
+        {item.id === 'framepick' && <FramepickDemo />}
         {item.id === 'proofrun' && <ProofrunDemo />}
         {item.readCounts && (
           <div className="read-check">
@@ -280,12 +282,19 @@ function AiWorkflow() {
           <Check size={19} strokeWidth={2.5} aria-hidden="true" />
           {aiProject.result}
         </p>
-        <a className="proofrun-jump" href="#project-proofrun">
-          <span>개인 프로젝트</span>
-          <strong>
-            Proofrun에서 AI 추천 비교하기 <ArrowDownRight aria-hidden="true" size={18} />
-          </strong>
-        </a>
+        <div className="paper-experiments">
+          <h4>개인 프로젝트</h4>
+          <a href="#project-framepick">
+            <strong>Framepick</strong>
+            <span>화면 분류 오탐을 줄인 과정</span>
+            <ArrowDownRight aria-hidden="true" size={18} />
+          </a>
+          <a href="#project-proofrun">
+            <strong>Proofrun</strong>
+            <span>AI가 추천한 점검 항목 비교</span>
+            <ArrowDownRight aria-hidden="true" size={18} />
+          </a>
+        </div>
       </div>
     </section>
   )

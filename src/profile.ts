@@ -36,6 +36,34 @@ export type Project = {
 
 export const webProjects: Project[] = [
   {
+    id: 'framepick',
+    title: 'Framepick',
+    label: '로컬 AI 화면 분석 도구',
+    period: '개인 프로젝트 · 2026.12',
+    headline: '계산기 입력을 왜 설정으로 봤을까? 화면 분석 모델의 오판을 추적했습니다.',
+    summary:
+      '개발 중인 웹 화면을 저장하고 변경 전후를 비교하는 도구를 만들었습니다. AI로 화면을 분류해 보니 대출 계산기의 금액 입력도, 상품 목록의 가격 필터도 설정으로 잡혔습니다. 같은 숫자를 입력해도 사용자가 하려는 일은 달랐습니다.',
+    workLabel: '입력 뒤에 일어나는 변화',
+    work: 'Playwright로 화면과 DOM을 수집했습니다. 일부 메뉴는 브라우저 연결을 끊고 직접 열어 선택 상태와 새로 나타난 항목을 기록했습니다. 화면 특징과 조작 단서를 함께 학습하고, 계산·검색에 쓰는 입력은 별도 분류기로 다시 확인했습니다.',
+    resultLabel: '자동 적용을 보류한 이유',
+    result:
+      '같은 웹사이트 50곳을 다시 비교하니 설정 오탐은 8건에서 4건으로 줄고 정밀도는 46.7%에서 63.6%로 올랐습니다. 새로 수집한 32곳에서도 계산·변환 도구 14곳 중 2곳은 여전히 잘못 분류했습니다. 기존 자동 분류는 유지하고 새 모델이 제안한 후보와 판단 근거를 사용자가 검토할 수 있게 했습니다.',
+    tags: ['Python', 'FastAPI', 'Playwright', 'Qwen3-VL', 'SigLIP', 'MLflow'],
+    preview: {
+      src: '/framepick.png',
+      width: 1350,
+      height: 845,
+      alt: '예시 화면 8개를 분류한 Framepick 라이브러리',
+    },
+    links: {
+      primary: {
+        label: '개선 과정과 실험 기록',
+        href: 'https://github.com/sunujun/framepick/blob/main/docs/decisions.md',
+      },
+      source: 'https://github.com/sunujun/framepick',
+    },
+  },
+  {
     id: 'proofrun',
     title: 'Proofrun',
     label: 'AI 코드 검증 도구',
@@ -267,6 +295,7 @@ export const skills = [
   ['테스트·배포', 'Vitest', 'Jest', 'Sentry', 'Jenkins', 'Vercel'],
   ['개발 자동화', 'Claude Code', 'Git Worktree', 'TypeScript', 'ESLint'],
   ['AI 도구 개발', 'Python', 'FastAPI', 'PostgreSQL', 'Qwen3', 'MLX'],
+  ['화면 분석', 'Playwright', 'SigLIP', 'Qwen3-VL', 'MLflow'],
   ['챗봇 설계', 'Gemini API', 'Claude API', 'OpenAI API'],
   ['웹', 'React', 'Next.js', 'TypeScript', 'Three.js', 'Docker'],
 ]

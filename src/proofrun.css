@@ -1,42 +1,20 @@
-.proofrun-jump,
 .proofrun-demo {
   --proof-accent: var(--blue);
   --proof-line: var(--rule);
   --proof-note: var(--quiet);
 }
-.proofrun-jump {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.15em 1em;
-  margin-top: 1.75em;
-  padding: 1em 0;
-  border-block: 1px solid var(--proof-line);
-  text-decoration: none;
-  color: var(--ink);
-}
-.proofrun-jump span,
 .proofrun-foot {
   font-size: 0.875em;
   color: var(--proof-note);
 }
-.proofrun-jump strong,
 .proofrun-foot a {
   display: inline-flex;
   align-items: center;
   gap: 0.25em;
   font-weight: 700;
-}
-.proofrun-jump svg,
-.proofrun-foot a,
-.proofrun-jump:hover strong {
   color: var(--proof-accent);
 }
-.proofrun-jump svg {
-  flex-shrink: 0;
-}
-.proofrun-foot a:hover,
-.proofrun-jump:hover strong {
+.proofrun-foot a:hover {
   text-decoration: underline;
   text-underline-offset: 0.23em;
 }

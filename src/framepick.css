@@ -1,0 +1,109 @@
+.fp-study {
+  --fp-key: var(--blue);
+  --fp-ink: var(--ink);
+  --fp-note: var(--quiet);
+  --fp-rule: var(--rule);
+  margin: 1.6em 0;
+  padding: 1.25em 0;
+  border-block: 1px solid var(--fp-rule);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.94em;
+  color: var(--fp-ink);
+  line-height: 1.55;
+}
+.fp-study figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.3em 1em;
+  align-items: baseline;
+  font-weight: 700;
+}
+.fp-study figcaption span,
+.fp-study .fp-note {
+  color: var(--fp-note);
+  font-size: 0.9em;
+  font-weight: 400;
+}
+.fp-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5em;
+  margin: 0.8em 0 1.45em;
+}
+.fp-choices button {
+  appearance: none;
+  cursor: pointer;
+  text-align: center;
+  font: inherit;
+  font-size: 0.93em;
+  color: var(--fp-note);
+  line-height: 1.35;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid var(--fp-rule);
+  padding: 0.65em 0;
+  word-break: keep-all;
+}
+.fp-choices button:hover {
+  color: var(--fp-ink);
+}
+.fp-choices button:focus-visible {
+  outline: 2px solid var(--fp-key);
+  outline-offset: 2px;
+}
+.fp-choices button[aria-pressed='true'] {
+  color: var(--fp-key);
+  border-bottom-color: currentColor;
+  font-weight: 700;
+}
+.fp-choices small {
+  display: block;
+  font-size: 0.86em;
+  margin-bottom: 0.25em;
+}
+.fp-row {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr) 2.4em;
+  align-items: center;
+  gap: 0.8em;
+  color: var(--fp-note);
+}
+.fp-row + .fp-row {
+  margin-top: 0.65em;
+}
+.fp-row span {
+  background: var(--fp-rule);
+}
+.fp-row i {
+  display: block;
+  height: 0.55em;
+  background: currentColor;
+}
+.fp-row strong {
+  text-align: right;
+  color: inherit;
+}
+.fp-chosen {
+  color: var(--fp-key);
+}
+.fp-study .fp-reading {
+  margin: 1.1em 0 0.45em;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fp-reading span {
+  grid-area: 1 / 1;
+}
+.fp-reading span[aria-hidden='true'] {
+  visibility: hidden;
+}
+.fp-study .fp-note {
+  margin: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fp-row i {
+    transition: width 0.24s ease-out;
+  }
+}

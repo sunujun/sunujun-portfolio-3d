@@ -11,6 +11,18 @@ type Artwork = {
 }
 
 const artwork: Record<string, Artwork> = {
+  framepick: {
+    light: '#ffffff',
+    dark: '#e9e7ff',
+    ink: '#5043ca',
+    glyph: (
+      <g transform="translate(8 8) scale(1.2)" fill="currentColor">
+        <path d="M4 9Q4 3 10 3H36L29 11H13V26L4 35Z" />
+        <path d="M36 5V31Q36 37 30 37H4L12 29H27V14Z" fill="#8b7bf3" />
+        <path d="M16 15H25L16 24Z" />
+      </g>
+    ),
+  },
   proofrun: {
     light: '#253658',
     dark: '#101622',

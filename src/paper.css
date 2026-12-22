@@ -210,6 +210,33 @@
   & .paper-ai li p {
     margin-top: 0.3em;
   }
+  & .paper-experiments {
+    margin-top: 1.75em;
+  }
+  & .paper-experiments h4 {
+    font-size: 0.875em;
+    color: var(--quiet);
+    margin-bottom: 0.55em;
+  }
+  & .paper-experiments a {
+    display: grid;
+    grid-template-columns: 6.5em 1fr auto;
+    gap: 0 0.65em;
+    align-items: center;
+    padding-block: 0.9em;
+    border-top: var(--hairline);
+  }
+  & .paper-experiments a:last-child {
+    border-bottom: var(--hairline);
+  }
+  & .paper-experiments svg,
+  & .paper-experiments a:hover {
+    color: var(--blue);
+  }
+  & .paper-experiments a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+  }
   & .paper-result {
     display: flex;
     align-items: center;
@@ -649,6 +676,15 @@
     & .paper-grid {
       padding-block: 54px;
       row-gap: 32px;
+    }
+    & .paper-experiments a {
+      grid-template-columns: 1fr auto;
+    }
+    & .paper-experiments svg {
+      grid-area: 1 / 2 / 3 / 3;
+    }
+    & .paper-experiments span {
+      font-size: 0.9em;
     }
     & .paper-role-head {
       flex-direction: column;

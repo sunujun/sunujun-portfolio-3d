@@ -22,6 +22,7 @@ for (const [path, type] of [
   ['/seongjun-oh-resume.pdf', 'application/pdf'],
   ['/mark.svg', 'image/svg+xml'],
   ['/proofrun.png', 'image/png'],
+  ['/framepick.png', 'image/png'],
   ['/fold-board.jpg', 'image/jpeg'],
 ]) {
   const data = await url('dist' + path, type)
