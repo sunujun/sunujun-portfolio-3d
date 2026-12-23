@@ -10,7 +10,17 @@ React Native로 만든 모바일 앱과 React, TypeScript로 구현한 웹 프�
 
 ![코드 기호를 새긴 파란 키캡과 개발자 소개 화면](public/intro.jpg)
 
-하단의 숫자로 장면을 선택하거나 **이력 바로 보기**로 경력과 앱 개발 실무를 확인할 수 있습니다. [웹 프로젝트](https://sunujun-portfolio-3d.vercel.app/#web)에서 [Framepick](https://sunujun-portfolio-3d.vercel.app/#project-framepick)의 화면 분류 결과와 [Proofrun](https://sunujun-portfolio-3d.vercel.app/#project-proofrun)의 AI 점검 항목 추천을 비교해 볼 수 있습니다. 컨퍼런스 세션 플래너와 협업 도구 [Fold](https://sunujun-portfolio-3d.vercel.app/#project-fold)도 같은 섹션에 있습니다. [기존 이력 포트폴리오](https://sunujun-portfolio.vercel.app/)는 별도 저장소에서 관리합니다.
+하단의 숫자로 장면을 선택하거나 **이력 바로 보기**로 경력과 앱 개발 실무를 확인할 수 있습니다. [웹 프로젝트](https://sunujun-portfolio-3d.vercel.app/#web)에서는 [Framepick](https://sunujun-portfolio-3d.vercel.app/#project-framepick)의 화면 분류 실험과 [Proofrun](https://sunujun-portfolio-3d.vercel.app/#project-proofrun)의 AI 추천 검증 기록을 볼 수 있습니다. [컨퍼런스 세션 플래너](https://sunujun-portfolio-3d.vercel.app/#project-conference)와 협업 도구 [Fold](https://sunujun-portfolio-3d.vercel.app/#project-fold)도 소개합니다.
+
+## Proofrun으로 에이전트 작업과 AI 추천 검증하기
+
+[Proofrun](https://github.com/sunujun/proofrun)의 Flow에 Orca 워크트리를 연결해 파일 중복과 검사 결과를 추적했습니다. Fold의 검색·목록·동기화 변경을 임시로 합쳤을 때 155개가 통과했습니다. 그 뒤 별도 복제본에서 창 활성화와 네트워크 복구가 겹치는 테스트를 추가했습니다. 동기화 수정 전에는 142개 중 5개가 실패했고, 수정 후에는 142개 모두 통과했습니다. 검색과 목록까지 합친 결과는 156개 통과였습니다.
+
+포트폴리오에서 단계를 선택하면 Lab에 저장한 Qwen3 추천과 해당 실행의 분류 시간이 표시됩니다. 브라우저에서 모델을 호출하지 않습니다. 검사 판정은 Python이 담당합니다. [Fold 재현 방법](https://github.com/sunujun/proofrun/blob/main/docs/fold-workflow.md) · [실행별 권고와 시간](https://github.com/sunujun/proofrun/blob/main/docs/measurements/fold-recommendations.csv)
+
+별도로 합성 예제 100건 중 12건을 살펴보고 Qwen3에 전달하는 입력을 바꿨습니다. Python에서 경고 기준과 우선순위를 먼저 계산하자 나머지 88건에서 기대한 조치와 일치한 추천이 23건에서 88건으로 늘었습니다. 합성 예제의 기준을 따르는지 비교한 실험입니다. [변경 전후 예측 100건](https://github.com/sunujun/proofrun/blob/main/docs/measurements/synthetic-priority.csv)
+
+[Proofrun 공개 버전](https://github.com/sunujun/proofrun/commit/c12f842ee841b51162a84e874fa664455da39ef1) 자체도 Python 테스트 285개와 브라우저 검사 16개, Lab·Orca 전용 화면 검사로 검증했습니다. 실제 사용 중 파일 이름을 바꾸면 원래 경로의 중복 작업을 놓치는 문제와, 검증 도중 코드가 달라져도 승인 대기로 표시되던 문제를 수정했습니다.
 
 ## Fold에서 두 코딩 에이전트와 작업한 과정
 

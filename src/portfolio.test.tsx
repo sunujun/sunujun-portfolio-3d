@@ -211,17 +211,32 @@ it('links AI work to a separate personal project with reproducible, recorded rec
     'Proofrun',
     'Qwen3',
     'Python',
-    '137개',
-    '저장 성공',
-    '저장 실패',
-    '로컬에서 미리 실행',
-    '15%',
+    'Orca',
+    'Flow',
+    '모델 평가실(Lab)',
+    '수정 전',
+    '수정 후',
+    '통합 검사',
+    '5개 실패',
+    '142개 통과',
+    '156개 통과',
+    '로컬 실행 기록',
+    '합성 예제 88건',
+    '23건',
+    '88건',
     'MLX',
   ])
     expect(entry).toContain(text)
   expect(entry).toContain('href="/proofrun.png"')
   expect(entry).toContain('href="https://github.com/sunujun/proofrun"')
-  expect(entry).toContain('href="https://github.com/sunujun/proofrun/blob/main/advisor/evaluate.py"')
+  expect(entry).toContain('href="https://github.com/sunujun/proofrun/blob/main/docs/fold-workflow.md"')
+  expect(entry).toContain(
+    'href="https://github.com/sunujun/proofrun/blob/main/docs/measurements/synthetic-priority.csv"',
+  )
+  expect(entry.match(/aria-pressed="true"/g)).toHaveLength(1)
+  expect(entry.match(/aria-pressed="false"/g)).toHaveLength(2)
+  expect(entry).toContain('aria-live="polite"')
+  expect(entry).not.toMatch(/카드 저장 성공|15% 늘었다면|실시간 추론/)
   expect(entry).not.toContain('정확도')
 })
 
@@ -279,6 +294,12 @@ it('separates the personal Fold workflow from job experience and qualifies the m
     'Codex',
     'Proofrun',
     '개인 프로젝트',
+    'Flow',
+    '155개',
+    '별도 복제본',
+    '156개',
+    'href="#project-proofrun"',
+    '공개 버전',
     '161개',
     'Chromium',
     'WebKit',

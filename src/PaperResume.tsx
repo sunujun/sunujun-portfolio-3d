@@ -13,7 +13,7 @@ import {
   type Project,
 } from './profile'
 import { FramepickDemo } from './FramepickDemo'
-import { ProofrunDemo } from './ProofrunDemo'
+import { ProofrunComparison, ProofrunDemo } from './ProofrunDemo'
 import { FoldResults } from './FoldResults'
 import { ProjectIcon } from './ProjectIcon'
 import { Planner } from './PlannerDemo'
@@ -168,6 +168,7 @@ function CaseStudy({ item, group }: { item: Project; group: 'projects' | 'web' }
         {item.id === 'fold' && <FoldResults />}
         <h4>{item.resultLabel ?? '결과'}</h4>
         <p className="paper-prose">{item.result}</p>
+        {item.id === 'proofrun' && <ProofrunComparison />}
         <ul className="paper-tools" aria-label="사용 기술">
           {item.tags.map((tag) => (
             <li key={tag}>{tag}</li>
@@ -286,19 +287,19 @@ function AiWorkflow() {
         </p>
         <div className="paper-experiments">
           <h4>개인 프로젝트</h4>
-          <a href="#project-framepick">
-            <strong>Framepick</strong>
-            <span>Qwen 재검토 기준을 바꾼 과정</span>
-            <ArrowDownRight aria-hidden="true" size={18} />
-          </a>
           <a href="#project-proofrun">
             <strong>Proofrun</strong>
-            <span>AI가 추천한 점검 항목 비교</span>
+            <span>Fold 검사 결과와 Qwen3 추천 비교</span>
             <ArrowDownRight aria-hidden="true" size={18} />
           </a>
           <a href="#project-fold">
             <strong>Fold</strong>
-            <span>Orca로 병렬 개발하고 Proofrun으로 검증한 과정</span>
+            <span>Orca에서 두 Codex 에이전트와 개발한 과정</span>
+            <ArrowDownRight aria-hidden="true" size={18} />
+          </a>
+          <a href="#project-framepick">
+            <strong>Framepick</strong>
+            <span>Qwen 재검토 기준을 바꾼 과정</span>
             <ArrowDownRight aria-hidden="true" size={18} />
           </a>
         </div>

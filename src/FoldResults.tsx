@@ -8,6 +8,11 @@ const measurements = [
 export function FoldResults() {
   return (
     <div className="read-check fold-results">
+      <p className="check-note">
+        별도 복제본에서 창 활성화와 네트워크 복구가 겹치는 상황을 테스트에 추가했습니다. 수정 전 실패한 5개가
+        수정 후 모두 통과했고, 검색과 목록까지 합쳐 156개가 통과했습니다.{' '}
+        <a href="#project-proofrun">Proofrun에서 수정 전후 비교하기</a>
+      </p>
       <table>
         <caption>Fold 성능 측정 · 로컬 Chromium</caption>
         <thead>
@@ -36,8 +41,8 @@ export function FoldResults() {
         애니메이션 프레임 콜백까지 측정했습니다.
       </p>
       <p className="check-note">
-        통합 후 단위 테스트 161개와 Chromium 29개, WebKit 28개가 통과했습니다. Chromium 전용 터치 검사 1개는
-        WebKit에서 제외했습니다.
+        이후 모바일 개선을 포함한 Fold 공개 버전에서는 단위 테스트 161개와 Chromium 29개, WebKit 28개가
+        통과했습니다. Chromium 전용 터치 검사 1개는 WebKit에서 제외했습니다.
       </p>
     </div>
   )

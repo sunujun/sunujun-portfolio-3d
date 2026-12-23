@@ -1,3 +1,4 @@
+.proofrun-comparison,
 .proofrun-demo {
   --proof-accent: var(--blue);
   --proof-line: var(--rule);
@@ -40,6 +41,7 @@
 .proofrun-options button {
   padding: 0.6em 0.1em;
   min-height: 44px;
+  min-width: 44px;
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -56,33 +58,54 @@
 .proofrun-options [aria-pressed='true'] {
   border-color: currentColor;
 }
-.proofrun-demo dl {
-  margin-block: 1.25em;
-}
-.proofrun-demo dl div {
+.proofrun-stages {
   display: grid;
-  grid-template-columns: 8.5em 1fr;
-  gap: 0.8em;
+  margin: 1.3em 0 1em;
 }
-.proofrun-demo dl div + div {
-  margin-top: 0.65em;
+.proofrun-stage {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  gap: 1.4em;
+  align-content: start;
 }
-.proofrun-demo dt {
+.proofrun-stage[aria-hidden='true'] {
+  visibility: hidden;
+}
+.proofrun-count {
+  display: grid;
+  align-content: start;
+  border-right: 1px solid var(--proof-line);
+  gap: 0.25em;
+}
+.proofrun-count strong {
+  font-size: 1.52em;
+  font-variant-numeric: tabular-nums;
+  color: var(--proof-accent);
+  letter-spacing: -0.045em;
+  line-height: 1.25;
+}
+.proofrun-count span,
+.proofrun-choice span {
   color: var(--proof-note);
-  font-size: 0.93em;
 }
-.proofrun-demo dd {
-  margin: 0;
+.proofrun-count span,
+.proofrun-choice {
+  font-size: 0.88em;
 }
 .proofrun-choice {
-  display: grid;
-  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 0.75em;
+  align-items: baseline;
+  margin-top: 0.65em;
 }
-.proofrun-choice span {
-  grid-area: 1 / 1;
+.proofrun-choice strong {
+  color: var(--proof-accent);
 }
-.proofrun-choice [aria-hidden='true'] {
-  visibility: hidden;
+.proofrun-choice span:last-child {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .proofrun-foot {
   display: flex;
@@ -91,12 +114,78 @@
   flex-wrap: wrap;
   gap: 0.45em 1em;
 }
+.proofrun-foot a {
+  min-height: 32px;
+  text-decoration: none;
+}
+.proofrun-comparison {
+  margin: 1.25em 0;
+  font-size: 0.96em;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.proofrun-comparison figcaption {
+  margin-bottom: 0.8em;
+  font-weight: 700;
+  font-size: 0.96em;
+}
+.proofrun-row {
+  display: grid;
+  align-items: center;
+  gap: 0.9em;
+  grid-template-columns: 3.7em 1fr 3em;
+  font-size: 0.92em;
+  color: var(--proof-note);
+  margin-block: 0.5em;
+}
+.proofrun-track {
+  height: 0.48em;
+  background: var(--proof-line);
+}
+.proofrun-track span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+}
+.proofrun-row strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.proofrun-row + .proofrun-row {
+  color: var(--proof-accent);
+}
+.proofrun-demo button:focus-visible,
+.proofrun-foot a:focus-visible {
+  outline: 2px solid var(--proof-accent);
+  outline-offset: 3px;
+}
 @media (max-width: 700px) {
-  .proofrun-demo dl div {
+  .proofrun-stage {
     grid-template-columns: 1fr;
-    gap: 0.16em;
+    gap: 0.65em;
   }
-  .proofrun-demo dl div + div {
-    margin-top: 1em;
+  .proofrun-count {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25em 0.75em;
+    border-right: none;
   }
+  .proofrun-options {
+    gap: clamp(0.75em, 4vw, 1.25em);
+    flex-wrap: wrap;
+  }
+}
+
+.fold-results .check-note a {
+  display: inline-block;
+  padding-block: 0.25em;
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.fold-results .check-note a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
