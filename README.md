@@ -12,6 +12,12 @@ React Native로 만든 모바일 앱과 React, TypeScript로 구현한 웹 프�
 
 하단의 숫자로 장면을 선택하거나 **이력 바로 보기**로 경력과 앱 개발 실무를 확인할 수 있습니다. [웹 프로젝트](https://sunujun-portfolio-3d.vercel.app/#web)에서 [Framepick](https://sunujun-portfolio-3d.vercel.app/#project-framepick)의 화면 분류 결과와 [Proofrun](https://sunujun-portfolio-3d.vercel.app/#project-proofrun)의 AI 점검 항목 추천을 비교해 볼 수 있습니다. 컨퍼런스 세션 플래너와 협업 도구 [Fold](https://sunujun-portfolio-3d.vercel.app/#project-fold)도 같은 섹션에 있습니다. [기존 이력 포트폴리오](https://sunujun-portfolio.vercel.app/)는 별도 저장소에서 관리합니다.
 
+## Fold에서 두 코딩 에이전트와 작업한 과정
+
+[Fold 개발 사례](https://sunujun-portfolio-3d.vercel.app/#project-fold)에서 Orca로 검색과 목록 작업을 두 Codex 에이전트에 나눠 맡기고, 직접 수정한 동기화 코드와 함께 Proofrun으로 검증한 과정을 소개합니다. 조회 응답을 420ms 늦춘 상태에서 작업을 여섯 번 바꿨을 때 상대 화면이 마지막 제목을 받는지 확인했습니다.
+
+Fold의 모바일 첫 화면은 화면 폭에 맞춘 배경을 미리 불러오도록 바꿨습니다. 로컬 Chromium에서 4Mbps로 제한하고 각 버전을 7회씩 실행한 결과 LCP 중앙값은 1,192ms에서 316ms로 줄고 FCP는 272ms에서 280ms로 늘었습니다. [테스트 조건과 실행별 측정값](https://github.com/sunujun/fold-workspace/blob/main/docs/mobile-and-sync.md)에서 실제 휴대폰에서 확인한 스크롤과 한글 검색 결과도 볼 수 있습니다.
+
 ## Framepick에서 Qwen에 다시 묻는 기준을 바꾼 이유
 
 집중 타이머는 기록 카드 때문에 대시보드처럼 보입니다. 타이머 옆의 재생 버튼을 단서로 쓸 수 있도록, 버튼과 결과 영역의 위치 관계를 학습에 반영했습니다. 가까이 있는 영역과 조작 후 실제로 바뀐 영역을 구분하고, 817개 도메인에서 모은 자료를 도메인 단위로 나눠 교차 검증했습니다.

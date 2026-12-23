@@ -348,6 +348,20 @@
   & .render-times div:last-child b {
     color: var(--blue);
   }
+  & .fold-results small {
+    display: block;
+    margin-top: 0.15em;
+    color: var(--quiet);
+    font-size: 0.87em;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  & .fold-results td {
+    white-space: nowrap;
+  }
+  & .fold-results .check-note + .check-note {
+    margin-top: 0.6em;
+  }
   & .read-check table {
     width: 100%;
     margin-block: 1.3em 0.7em;

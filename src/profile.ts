@@ -73,9 +73,9 @@ export const webProjects: Project[] = [
       '테스트가 전부 통과해도 어제보다 하나가 줄었다면 확인이 필요합니다. 최근 커밋과 작업 폴더에서 테스트를 각각 실행해 새로 실패한 항목과 사라진 항목을 구분했습니다. 에이전트가 문제를 재현할 수 있게 실행 명령과 비교 결과를 한 문서에 담았습니다.',
     workLabel: '로컬 AI에 맡긴 역할',
     work: '통과 여부는 Python 코드로 판정하고, 다음 점검 항목은 Qwen3가 고르도록 했습니다. 기능 테스트가 실패하면 성능 경고는 빼고 실패 정보만 전달합니다. 선택지 순서가 추천에 미치는 영향을 줄이기 위해 네 후보의 순서를 바꿔 네 번 채점하고 평균을 냈습니다.',
-    resultLabel: '오류를 주입해 검증한 결과',
+    resultLabel: 'Fold 초기 버전에 오류를 넣어 본 결과',
     result:
-      'Fold의 임시 사본에서 가상 스크롤 설정을 바꿔 카드 55개가 한꺼번에 그려지게 했습니다. 테스트 137개 중 ‘렌더링한 카드가 40개 미만인지’ 확인하는 한 건이 실패했습니다. 설정을 되돌리자 137개 모두 통과했습니다.',
+      'Fold의 임시 사본에서 가상 스크롤 설정을 바꿔 카드 55개가 한꺼번에 그려지게 했습니다. 당시 테스트 137개 중 ‘렌더링한 카드가 40개 미만인지’ 확인하는 한 건이 실패했습니다. 설정을 되돌리자 137개 모두 통과했습니다.',
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'Qwen3', 'MLX', 'Playwright'],
     links: {
       primary: { label: '실행 화면 보기', href: '/proofrun.png' },
@@ -99,14 +99,31 @@ export const webProjects: Project[] = [
     id: 'fold',
     title: 'Fold',
     label: '실시간 협업 도구',
-    period: '2026.12',
-    headline: '팀원과 칸반 보드를 공유하고 회의 노트를 동시에 편집할 수 있습니다.',
+    period: '개인 프로젝트 · 2026.12',
+    headline: '두 AI 에이전트와 병렬로 개발한 협업 도구입니다. 4Mbps 환경에서 모바일 LCP를 73.5% 줄였습니다.',
     summary:
-      '같은 작업을 보드, 목록, 타임라인으로 볼 수 있습니다. 협업 체험에서는 두 팀원의 화면이 나란히 열립니다. 한쪽에서 작업을 ‘검토 중’으로 바꾸면 다른 쪽 목록에도 바로 반영됩니다.',
-    work: '작업 변경은 SSE로 전달하고, 여러 사람이 동시에 입력한 문서는 Yjs로 병합했습니다. 칸반 보드에는 카드마다 높이를 측정하는 가상 스크롤을 적용해 화면 주변의 카드만 렌더링했습니다.',
+      '칸반 보드에서 작업을 나누고 회의 노트를 함께 편집하는 Fold를 만들었습니다. 두 창에서 같은 작업을 열고 제목을 바꿔 보니, 다른 창에는 ‘실시간 동기화’가 떠 있는데도 예전 제목이 남았습니다. 변경 알림은 도착했지만 최신 작업을 가져오는 요청이 실패한 상태였습니다.',
+    workLabel: '두 에이전트에 맡긴 일과 직접 확인한 일',
+    work: 'Orca에서 Git 워크트리 세 개를 열었습니다. 두 Codex 에이전트에 검색과 목록 개선을 각각 맡기고, 저는 조회 실패를 재현해 재시도 기능을 추가했습니다. 직접 만든 Proofrun으로 각 작업을 따로 검사한 뒤, 세 변경을 임시로 합쳐 테스트를 다시 돌렸습니다. 동료가 작업을 추가하면 읽던 위치가 유지되고, 내가 필터를 바꾸면 첫 행으로 돌아오는지도 확인했습니다.',
+    operation: {
+      title: '동료가 여섯 번 수정하면 몇 번 읽어야 할까?',
+      text: '알림이 올 때마다 진행 중인 조회를 취소해 처음부터 다시 읽고 있었습니다. 첫 응답의 버전이 최신 알림보다 낮을 때만 다시 읽도록 바꿨습니다. 응답을 420ms 늦춘 실험에서 조회는 6회에서 2회로, 취소는 5회에서 0회로 줄었습니다. 상대 화면에 마지막 제목이 표시되는 것도 확인했습니다.',
+    },
+    resultLabel: '휴대폰에서 직접 확인한 결과',
     result:
-      '작업 1,000개가 있는 보드에서 처음 그리는 카드를 1,000개에서 35개로 줄였습니다. 로컬 데스크톱에서 5회 측정한 결과, 첫 콘텐츠 표시 시간의 중앙값이 208ms에서 88ms로 줄었습니다.',
-    tags: ['Next.js', 'React', 'TypeScript', 'TanStack Query', 'SSE', 'Yjs', 'SQLite'],
+      '열마다 스크롤 위치를 따로 기억하도록 바꾸고 키보드가 올라오면 검색창을 보이는 영역 안에 배치했습니다. Android Chrome에서 스와이프 3회 중 카드가 끌려간 경우는 없었습니다. 한글 입력 중 화면 높이가 662px에서 363px로 줄어도 검색창과 첫 결과가 모두 보였습니다.',
+    tags: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'TanStack Query',
+      'SSE',
+      'Yjs',
+      'SQLite',
+      'Orca',
+      'Codex',
+      'Proofrun',
+    ],
     preview: {
       src: '/fold-board.jpg',
       alt: 'Fold에서 Orbit 앱 리뉴얼 작업을 할 일, 진행 중, 검토 중, 완료로 나눈 칸반 보드',
@@ -116,7 +133,7 @@ export const webProjects: Project[] = [
     links: {
       primary: {
         label: '성능 개선 기록',
-        href: 'https://github.com/sunujun/fold-workspace/blob/main/docs/debugging.md',
+        href: 'https://github.com/sunujun/fold-workspace/blob/main/docs/mobile-and-sync.md',
       },
       source: 'https://github.com/sunujun/fold-workspace',
     },
@@ -293,7 +310,7 @@ export const skills = [
   ['네이티브', 'Swift', 'Kotlin', 'BLE', 'Core Location'],
   ['상태·통신', 'Zustand', 'React Query', 'Socket.IO', 'Firebase'],
   ['테스트·배포', 'Vitest', 'Jest', 'Sentry', 'Jenkins', 'Vercel'],
-  ['개발 자동화', 'Claude Code', 'Git Worktree', 'TypeScript', 'ESLint'],
+  ['개발 자동화', 'Claude Code', 'Codex', 'Orca', 'Git Worktree', 'Proofrun', 'ESLint'],
   ['AI 도구 개발', 'Python', 'FastAPI', 'PostgreSQL', 'Qwen3', 'MLX'],
   ['화면 분석', 'Playwright', 'SigLIP', 'Qwen3-VL', 'MLflow'],
   ['챗봇 설계', 'Gemini API', 'Claude API', 'OpenAI API'],

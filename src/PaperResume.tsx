@@ -14,6 +14,7 @@ import {
 } from './profile'
 import { FramepickDemo } from './FramepickDemo'
 import { ProofrunDemo } from './ProofrunDemo'
+import { FoldResults } from './FoldResults'
 import { ProjectIcon } from './ProjectIcon'
 import { Planner } from './PlannerDemo'
 import './paper.css'
@@ -164,6 +165,7 @@ function CaseStudy({ item, group }: { item: Project; group: 'projects' | 'web' }
             <p className="paper-prose">{item.operation.text}</p>
           </>
         )}
+        {item.id === 'fold' && <FoldResults />}
         <h4>{item.resultLabel ?? '결과'}</h4>
         <p className="paper-prose">{item.result}</p>
         <ul className="paper-tools" aria-label="사용 기술">
@@ -292,6 +294,11 @@ function AiWorkflow() {
           <a href="#project-proofrun">
             <strong>Proofrun</strong>
             <span>AI가 추천한 점검 항목 비교</span>
+            <ArrowDownRight aria-hidden="true" size={18} />
+          </a>
+          <a href="#project-fold">
+            <strong>Fold</strong>
+            <span>Orca로 병렬 개발하고 Proofrun으로 검증한 과정</span>
             <ArrowDownRight aria-hidden="true" size={18} />
           </a>
         </div>
