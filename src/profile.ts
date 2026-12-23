@@ -19,7 +19,7 @@ export type Project = {
   id: string
   title: string
   label: string
-  period: string
+  period?: string
   headline: string
   summary: string
   workLabel?: string
@@ -45,7 +45,6 @@ export const webProjects: Project[] = [
       height: 1278,
       alt: '음반 검색 화면과 AI가 목록으로 분류한 근거를 함께 보여 주는 Framepick',
     },
-    period: '개인 프로젝트 · 2026.12',
     headline: '웹사이트 50곳에서 Qwen 호출을 17회에서 9회로 줄여 평균 분류 시간을 31.7% 단축했습니다.',
     summary:
       '개발할 때 모아 둔 스크린샷을 화면 속 문구로 찾고, 구현한 웹페이지의 수정 전후를 비교하는 Mac용 도구를 만들었습니다. AI가 집중 타이머를 대시보드로 잘못 분류한 게 개선의 출발점이었습니다. 누적 기록 카드가 눈에 띄지만, 정작 사용자가 누르는 건 타이머 옆의 재생 버튼입니다.',
@@ -67,7 +66,6 @@ export const webProjects: Project[] = [
     id: 'proofrun',
     title: 'Proofrun',
     label: 'AI 코드 검증 도구',
-    period: '개인 프로젝트 · 2026.12',
     headline: '코딩 에이전트가 고친 코드를 테스트하고, 로컬 AI가 다음 점검 항목을 추천합니다.',
     summary:
       '테스트가 전부 통과해도 어제보다 하나가 줄었다면 확인이 필요합니다. 최근 커밋과 작업 폴더에서 테스트를 각각 실행해 새로 실패한 항목과 사라진 항목을 구분했습니다. 에이전트가 문제를 재현할 수 있게 실행 명령과 비교 결과를 한 문서에 담았습니다.',
@@ -86,7 +84,6 @@ export const webProjects: Project[] = [
     id: 'conference',
     title: '컨퍼런스 세션 플래너',
     label: '개인 학습 프로젝트',
-    period: '2026.12',
     headline: 'React와 TypeScript로 만든 시간표에서 세션을 골라 캘린더에 저장해 보세요.',
     summary:
       '컨퍼런스 사이트를 재구성하면서 시간표에서 고른 세션이 장바구니에도 바로 반영되도록 했습니다. 아래 데모에서 시간이 겹치는 세션을 선택해 보세요.',
@@ -99,7 +96,6 @@ export const webProjects: Project[] = [
     id: 'fold',
     title: 'Fold',
     label: '실시간 협업 도구',
-    period: '개인 프로젝트 · 2026.12',
     headline: '두 AI 에이전트와 병렬로 개발한 협업 도구입니다. 4Mbps 환경에서 모바일 LCP를 73.5% 줄였습니다.',
     summary:
       '칸반 보드에서 작업을 나누고 회의 노트를 함께 편집하는 Fold를 만들었습니다. 두 창에서 같은 작업을 열고 제목을 바꿔 보니, 다른 창에는 ‘실시간 동기화’가 떠 있는데도 예전 제목이 남았습니다. 변경 알림은 도착했지만 최신 작업을 가져오는 요청이 실패한 상태였습니다.',

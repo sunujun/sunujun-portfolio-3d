@@ -128,6 +128,18 @@ it('links every career entry to an existing project and covers every project', (
   for (const company of companies) expect(company.projects.length).toBeGreaterThan(0)
   expect(profile.total).toBe('4년 2개월')
 })
+it('shows dates for professional work only', () => {
+  const html = renderToString(<App />)
+  const web = html.split('id="web"')[1].split('id="skills"')[0]
+  expect(web).not.toMatch(/class="paper-time">[^<]*\d{4}/)
+  for (const item of webProjects) expect(item).not.toHaveProperty('period')
+  for (const item of workProjects) {
+    const detail = html.split('id="project-' + item.id + '"')[1].split('id="project-')[0]
+    expect(item.period).toMatch(/\d{4}\.\d{2}/)
+    expect(detail).toContain(item.period)
+  }
+})
+
 it('resolves project deep links and ignores arbitrary fragments', () => {
   for (const item of projects) expect(projectFromHash('#project-' + item.id)).toBe(item)
   for (const hash of ['#experience', '#project-unknown', '#works', '#project-works-x', '#project-', '#%'])

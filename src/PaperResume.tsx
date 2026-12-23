@@ -87,7 +87,7 @@ function CaseStudy({ item, group }: { item: Project; group: 'projects' | 'web' }
         <Plus className="paper-toggle" size={23} strokeWidth={1.5} aria-hidden="true" />
       </summary>
       <div className="paper-case-body">
-        <p className="paper-time">{item.period}</p>
+        {!isPlanner && <p className="paper-time">{item.period ?? '개인 프로젝트'}</p>}
         <p className="paper-prose">{item.summary}</p>
         {item.preview && (
           <a
