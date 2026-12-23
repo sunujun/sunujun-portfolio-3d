@@ -226,24 +226,30 @@ it('links Framepick from AI to a separate, inspectable web project', () => {
   for (const text of [
     'Framepick',
     '개인 프로젝트',
+    '31.7% 단축',
+    '817개 도메인',
+    '5겹 교차 검증',
     'Playwright',
-    '설정 오탐은 8건에서 4건',
-    '정밀도는 46.7%에서 63.6%',
-    '32곳에서도 계산·변환 도구 14곳 중 2곳',
-    '11건 중 7건을 찾고 4건을 놓쳤습니다',
-    '자동 적용을 보류한 이유',
-    'v6.2',
+    'SigLIP',
+    'v6.2 평균 분류 시간 2104.76밀리초, Qwen 호출 17회, 대표 유형 50곳 중 39곳 정답',
+    'v8 평균 분류 시간 1438.28밀리초, Qwen 호출 9회, 대표 유형 50곳 중 39곳 정답',
+    'v8.1 평균 분류 시간 1631.52밀리초, Qwen 호출 12회, 대표 유형 50곳 중 40곳 정답',
+    '같은 50곳 재검증',
+    '화면 수집과 Lighthouse 검사를 제외',
+    '실제 설정 7곳 중 2곳만 검토 후보로',
+    'v6.2를 기본으로',
+    'href="https://github.com/sunujun/framepick/tree/main/evaluation"',
   ]) {
     expect(entry).toContain(text)
   }
   expect(entry?.match(/aria-pressed="false"/g)).toHaveLength(2)
   expect(entry?.match(/aria-pressed="true"/g)).toHaveLength(1)
-  expect(entry).toContain('aria-label="Framepick 설정 후보 비교"')
+  expect(entry).toContain('aria-label="Framepick 화면 분류 실험 비교"')
   expect(entry).toContain('src="/framepick.png"')
-  expect(entry).toContain('alt="예시 화면 8개를 분류한 Framepick 라이브러리"')
+  expect(entry).toContain('alt="음반 검색 화면과 AI가 목록으로 분류한 근거를 함께 보여 주는 Framepick"')
   expect(entry).toContain('loading="lazy"')
-  expect(entry).toContain('width="1350"')
-  expect(entry).toContain('height="845"')
+  expect(entry).toContain('width="2004"')
+  expect(entry).toContain('height="1278"')
   expect(entry).toContain('href="https://github.com/sunujun/framepick/blob/main/docs/decisions.md"')
   expect(entry).toContain('href="https://github.com/sunujun/framepick"')
   expect(entry).not.toMatch(/localhost|\.npz|127\.0\.0\.1|file:\/\//)

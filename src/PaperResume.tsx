@@ -286,7 +286,7 @@ function AiWorkflow() {
           <h4>개인 프로젝트</h4>
           <a href="#project-framepick">
             <strong>Framepick</strong>
-            <span>화면 분류 오탐을 줄인 과정</span>
+            <span>Qwen 재검토 기준을 바꾼 과정</span>
             <ArrowDownRight aria-hidden="true" size={18} />
           </a>
           <a href="#project-proofrun">
