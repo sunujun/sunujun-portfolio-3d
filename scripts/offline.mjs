@@ -23,6 +23,7 @@ for (const [path, type] of [
   ['/mark.svg', 'image/svg+xml'],
   ['/proofrun.png', 'image/png'],
   ['/framepick.png', 'image/png'],
+  ['/framepick-benchmark.csv', 'text/csv'],
   ['/fold-board.jpg', 'image/jpeg'],
 ]) {
   const data = await url('dist' + path, type)
@@ -43,7 +44,8 @@ html += '\n<!--\n' + notes.join('\n\n').replaceAll('--', '—') + '\n-->\n'
 if (
   /<(script|link|img)[^>]* (src|href)="(?!data:)/.test(html) ||
   /url\(["']?\//.test(css) ||
-  !html.includes('data:application/pdf;base64,')
+  !html.includes('data:application/pdf;base64,') ||
+  !html.includes('data:text/csv;base64,')
 )
   throw Error('Unexpected external asset')
 await writeFile('Seongjun-Oh.html', html)

@@ -10,7 +10,29 @@ React Native로 만든 모바일 앱과 React, TypeScript로 구현한 웹 프�
 
 ![코드 기호를 새긴 파란 키캡과 개발자 소개 화면](public/intro.jpg)
 
-하단의 숫자로 장면을 선택하거나 **이력 바로 보기**로 경력과 앱 개발 실무를 확인할 수 있습니다. [웹 프로젝트](https://sunujun-portfolio-3d.vercel.app/#web)에서는 [Framepick](https://sunujun-portfolio-3d.vercel.app/#project-framepick)의 화면 분류 실험과 [Proofrun](https://sunujun-portfolio-3d.vercel.app/#project-proofrun)의 AI 추천 검증 기록을 볼 수 있습니다. [컨퍼런스 세션 플래너](https://sunujun-portfolio-3d.vercel.app/#project-conference)와 협업 도구 [Fold](https://sunujun-portfolio-3d.vercel.app/#project-fold)도 소개합니다.
+하단의 숫자로 장면을 선택하거나 **이력 바로 보기**로 경력과 앱 개발 실무를 확인할 수 있습니다. [웹 프로젝트](https://sunujun-portfolio-3d.vercel.app/#web)에서는 [Framepick](https://sunujun-portfolio-3d.vercel.app/#project-framepick)의 로컬 모델 메모리 실험과 [Proofrun](https://sunujun-portfolio-3d.vercel.app/#project-proofrun)의 AI 추천 검증 기록을 볼 수 있습니다. [컨퍼런스 세션 플래너](https://sunujun-portfolio-3d.vercel.app/#project-conference)와 협업 도구 [Fold](https://sunujun-portfolio-3d.vercel.app/#project-fold)도 소개합니다.
+
+## Framepick에서 8B 모델을 한 번만 불러오는 방법
+
+[Framepick](https://sunujun-portfolio-3d.vercel.app/#project-framepick)은 개발할 때 모아 둔 스크린샷을 문구나 화면 유형으로 찾고 웹페이지의 수정 전후를 비교하는 Mac용 도구입니다. 스크린샷의 대표 유형을 Qwen3-VL 4B로 분류하고, 유형 이름의 첫 토큰에 매긴 점수가 0.999 미만이거나 점수를 읽지 못했을 때만 8B가 같은 화면을 다시 읽습니다.
+
+새 웹사이트 50곳에서 8B가 필요했던 화면은 15장이었습니다. 나머지 35장을 처리할 때도 8B가 메모리에 남아 있어, 두 모델을 불러오고 종료하는 순서를 바꿔 봤습니다. 같은 이미지와 질문을 같은 순서로 각 방식에서 한 번씩 실행하고 MLflow에 기록했습니다.
+
+| 모델 실행 방식 | 최종 정답 | 8B 시작 | 최대 물리 메모리 | 초기 준비 포함 50장 처리 |
+| --- | ---: | ---: | ---: | ---: |
+| 두 모델을 함께 준비 | 44/50 | 1회 | 11.37GiB | 170.98초 |
+| 필요할 때마다 모델 교체 | 44/50 | 15회 | 6.85GiB | 227.22초 |
+| 4B로 모두 분류한 뒤 모아서 재검토 | 44/50 | 1회 | 6.87GiB | 166.30초 |
+
+세 방식에서 화면별 최종 판정까지 같았습니다. 4B가 42장을 맞혔고, 8B가 오답 4장을 바로잡으면서 정답 2장을 오답으로 바꿨습니다. 재검토할 화면을 모으면 두 모델을 함께 준비했을 때보다 **최대 메모리가 39.6% 줄었습니다**. 대신 재검토 대상 15장은 4B 판정 후 다른 화면을 처리하는 동안 평균 76.44초 기다렸습니다. 여러 장을 한꺼번에 정리할 때는 이 방식을 쓰고, 한 장의 답이 바로 필요할 때는 그 자리에서 모델을 교체합니다.
+
+Apple M2 Pro 32GiB에서 약 25ms마다 실행 중인 모델 서버의 물리 메모리 점유량을 합산해 최댓값을 구했습니다. 전체 처리 시간에는 모델 시작과 종료가 포함됩니다. 사이트별로 한 장씩 선별했고, 추론 전에 두 에이전트가 독립적으로 정한 기준 유형을 사용했습니다. 별도의 사람 검수는 거치지 않았습니다. 한 차례의 로컬 측정이므로 작은 속도 차이는 반복 실행 시 달라질 수 있습니다.
+
+[로컬 측정 기록 CSV](public/framepick-benchmark.csv) · [비교 화면 열기](https://sunujun-portfolio-3d.vercel.app/#project-framepick)
+
+CSV의 `cascade`, `lazy`, `queued`는 표의 순서대로 동시 로드, 즉시 교체, 일괄 교체입니다. 세 방식에서 `sample` 번호가 같으면 같은 화면입니다. 방식별로 `correct`를 합산하고, `peak_mib`의 최댓값을 1,024로 나누면 GiB 단위로 비교할 수 있습니다. `prepare_ms`와 `batch_wall_ms`는 각 방식의 첫 행에만 기록한 초기 준비 시간과 전체 소요 시간입니다. `wait_ms`는 재검토를 기다린 시간으로, 전체 시간에 다시 더하지 않습니다. 원본 이미지와 사이트 주소는 제외했습니다.
+
+이번 실행 방식 비교는 로컬 개발 버전으로 진행했습니다. [공개 소스](https://github.com/sunujun/framepick)와 [기존 개발 기록](https://github.com/sunujun/framepick/blob/main/docs/decisions.md)에는 Playwright로 수집한 조작 정보와 SigLIP을 사용한 이전 실험이 담겨 있습니다. [공개 버전의 v6.2·v8·v8.1 평가](https://github.com/sunujun/framepick/tree/main/evaluation)는 대상 사이트와 분류 방식이 달라 위 표와 직접 비교할 수 없습니다.
 
 ## Proofrun으로 에이전트 작업과 AI 추천 검증하기
 
@@ -27,16 +49,6 @@ React Native로 만든 모바일 앱과 React, TypeScript로 구현한 웹 프�
 [Fold 개발 사례](https://sunujun-portfolio-3d.vercel.app/#project-fold)에서 Orca로 검색과 목록 작업을 두 Codex 에이전트에 나눠 맡기고, 직접 수정한 동기화 코드와 함께 Proofrun으로 검증한 과정을 소개합니다. 조회 응답을 420ms 늦춘 상태에서 작업을 여섯 번 바꿨을 때 상대 화면이 마지막 제목을 받는지 확인했습니다.
 
 Fold의 모바일 첫 화면은 화면 폭에 맞춘 배경을 미리 불러오도록 바꿨습니다. 로컬 Chromium에서 4Mbps로 제한하고 각 버전을 7회씩 실행한 결과 LCP 중앙값은 1,192ms에서 316ms로 줄고 FCP는 272ms에서 280ms로 늘었습니다. [테스트 조건과 실행별 측정값](https://github.com/sunujun/fold-workspace/blob/main/docs/mobile-and-sync.md)에서 실제 휴대폰에서 확인한 스크롤과 한글 검색 결과도 볼 수 있습니다.
-
-## Framepick에서 Qwen에 다시 묻는 기준을 바꾼 이유
-
-집중 타이머는 기록 카드 때문에 대시보드처럼 보입니다. 타이머 옆의 재생 버튼을 단서로 쓸 수 있도록, 버튼과 결과 영역의 위치 관계를 학습에 반영했습니다. 가까이 있는 영역과 조작 후 실제로 바뀐 영역을 구분하고, 817개 도메인에서 모은 자료를 도메인 단위로 나눠 교차 검증했습니다.
-
-처음 보는 웹사이트 50곳에서 v6.2와 v8을 번갈아 실행했습니다. 대표 유형은 둘 다 39곳에서 맞혔고, Qwen 호출은 17회에서 9회로 줄었습니다. 화면 수집과 Lighthouse 검사를 뺀 평균 분류 시간은 **2,104.76ms에서 1,438.28ms로 31.7% 단축**됐습니다.
-
-타이머는 바로잡았지만 두 분류기가 게임 시작 화면을 모두 목록으로 오인해 재검토를 건너뛰었습니다. v8.1에서는 두 답이 같아도 첫 판단이 불확실하면 다시 확인했습니다. **같은 50곳을 재평가**해 게임 화면을 포함한 40곳을 맞혔습니다(12회 호출, 평균 1,631.52ms). 세 버전 모두 실제 설정 7곳 중 2곳만 검토 후보로 찾아 v6.2를 기본으로 유지했습니다.
-
-[실험 기록과 모델 선택 근거](https://github.com/sunujun/framepick/blob/main/docs/decisions.md) · [평가 자료와 재계산 코드](https://github.com/sunujun/framepick/tree/main/evaluation) · [Framepick 소스](https://github.com/sunujun/framepick) · [Proofrun 소스](https://github.com/sunujun/proofrun)
 
 ## 성능 개선
 
@@ -95,7 +107,7 @@ npm ci
 npm run dev
 ```
 
-기본 개발 주소는 `http://127.0.0.1:5188/`입니다. `npm test`는 장면 전환, 모바일 캔버스 크기, 3D 모델의 그리기 부하, 프로젝트 링크, 세션 플래너를 검사합니다. `npm run build`는 타입 검사와 빌드를 거쳐 `dist/`를 생성합니다. `npm run offline`은 폰트와 PDF를 포함한 단일 HTML 파일을 만듭니다.
+기본 개발 주소는 `http://127.0.0.1:5188/`입니다. `npm test`는 장면 전환, 모바일 캔버스 크기, 3D 모델의 그리기 부하, 프로젝트 링크, 세션 플래너를 검사합니다. `npm run build`는 타입 검사와 빌드를 거쳐 `dist/`를 생성합니다. `npm run offline`은 폰트와 이력서 PDF, Framepick 비교 결과 CSV를 포함한 단일 HTML 파일을 만듭니다.
 
 ## 웹 글꼴 갱신
 

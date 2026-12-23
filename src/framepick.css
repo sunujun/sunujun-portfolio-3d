@@ -1,4 +1,5 @@
-.fp-study {
+.fp-study,
+.fp-history {
   --fp-key: var(--blue);
   --fp-ink: var(--ink);
   --fp-note: var(--quiet);
@@ -21,14 +22,14 @@
   font-weight: 700;
 }
 .fp-study figcaption span,
-.fp-study .fp-note {
+:is(.fp-study, .fp-history) .fp-note {
   color: var(--fp-note);
   font-size: 0.9em;
   font-weight: 400;
 }
 .fp-grid {
   display: grid;
-  grid-template-columns: 4em minmax(0, 1fr) 6.4em 5.3em;
+  grid-template-columns: 5.7em minmax(0, 1fr) 4.9em 5.4em;
   align-items: center;
   gap: 0.5em;
   text-align: right;
@@ -83,13 +84,13 @@
 .fp-choices button[aria-pressed='true'] .fp-model::before {
   background: currentColor;
 }
-.fp-time {
+.fp-memory {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 4.9em;
+  grid-template-columns: minmax(0, 1fr) 5.4em;
   align-items: center;
   gap: 0.55em;
 }
-.fp-time i {
+.fp-memory i {
   display: block;
   background: currentColor;
   height: 0.3em;
@@ -113,10 +114,10 @@
 .fp-reading span[aria-hidden='true'] {
   visibility: hidden;
 }
-.fp-study .fp-note {
+:is(.fp-study, .fp-history) .fp-note {
   margin: 0;
 }
-.fp-study .fp-source {
+:is(.fp-study, .fp-history) .fp-source {
   display: inline-flex;
   align-items: center;
   gap: 0.25em;
@@ -126,25 +127,34 @@
   font-size: 0.92em;
   color: var(--fp-key);
 }
-.fp-study .fp-source:hover {
+:is(.fp-study, .fp-history) .fp-source:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
+.fp-history {
+  margin: 1.2em 0;
+  padding: 0.1em 0 0 1em;
+  border-block: 0;
+  border-left: 2px solid var(--fp-rule);
+}
+.fp-history strong {
+  color: var(--fp-ink);
+}
 @container (max-width: 26em) {
   .fp-grid {
-    grid-template-columns: 3.5em minmax(0, 1fr) 5em 4em;
+    grid-template-columns: 5.1em minmax(0, 1fr) 3.7em 4.8em;
     gap: 0.25em;
   }
-  .fp-time {
+  .fp-memory {
     display: block;
   }
-  .fp-time i {
+  .fp-memory i {
     display: none;
   }
 }
-@container (max-width: 19em) {
+@container (max-width: 20em) {
   .fp-study .fp-grid {
-    font-size: 0.88em;
+    font-size: min(0.94em, 5cqi);
   }
   .fp-model {
     gap: 0.25em;

@@ -12,7 +12,7 @@ import {
   workProjects,
   type Project,
 } from './profile'
-import { FramepickDemo } from './FramepickDemo'
+import { FramepickDemo, FramepickHistory } from './FramepickDemo'
 import { ProofrunComparison, ProofrunDemo } from './ProofrunDemo'
 import { FoldResults } from './FoldResults'
 import { ProjectIcon } from './ProjectIcon'
@@ -68,6 +68,8 @@ function Experience() {
 
 function CaseStudy({ item, group }: { item: Project; group: 'projects' | 'web' }) {
   const isPlanner = item.id === 'conference'
+  const isFramepick = item.id === 'framepick'
+  const sourceLabel = isFramepick ? '공개 버전 GitHub 소스' : 'GitHub 소스'
   return (
     <details id={'project-' + item.id} className="paper-case">
       <summary
@@ -87,7 +89,11 @@ function CaseStudy({ item, group }: { item: Project; group: 'projects' | 'web' }
         <Plus className="paper-toggle" size={23} strokeWidth={1.5} aria-hidden="true" />
       </summary>
       <div className="paper-case-body">
-        {!isPlanner && <p className="paper-time">{item.period ?? '개인 프로젝트'}</p>}
+        {!isPlanner && (
+          <p className="paper-time">
+            {item.period ?? (isFramepick ? '개인 프로젝트 · 로컬 실험' : '개인 프로젝트')}
+          </p>
+        )}
         <p className="paper-prose">{item.summary}</p>
         {item.preview && (
           <a
@@ -104,7 +110,7 @@ function CaseStudy({ item, group }: { item: Project; group: 'projects' | 'web' }
         {isPlanner && <Planner />}
         <h4>{item.workLabel ?? '맡은 일'}</h4>
         <p className="paper-prose">{item.work}</p>
-        {item.id === 'framepick' && <FramepickDemo />}
+        {isFramepick && <FramepickDemo />}
         {item.id === 'proofrun' && <ProofrunDemo />}
         {item.readCounts && (
           <div className="read-check">
@@ -168,6 +174,7 @@ function CaseStudy({ item, group }: { item: Project; group: 'projects' | 'web' }
         {item.id === 'fold' && <FoldResults />}
         <h4>{item.resultLabel ?? '결과'}</h4>
         <p className="paper-prose">{item.result}</p>
+        {item.id === 'framepick' && <FramepickHistory />}
         {item.id === 'proofrun' && <ProofrunComparison />}
         <ul className="paper-tools" aria-label="사용 기술">
           {item.tags.map((tag) => (
@@ -204,9 +211,9 @@ function CaseStudy({ item, group }: { item: Project; group: 'projects' | 'web' }
               href={item.links.source}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={item.title + ' GitHub 소스'}
+              aria-label={item.title + ' ' + sourceLabel}
             >
-              <Github size={16} aria-hidden="true" /> GitHub 소스
+              <Github size={16} aria-hidden="true" /> {sourceLabel}
             </a>
           </div>
         )}
@@ -287,6 +294,11 @@ function AiWorkflow() {
         </p>
         <div className="paper-experiments">
           <h4>개인 프로젝트</h4>
+          <a href="#project-framepick">
+            <strong>Framepick</strong>
+            <span>Qwen 모델 교체로 최대 메모리 39.6% 절감</span>
+            <ArrowDownRight aria-hidden="true" size={18} />
+          </a>
           <a href="#project-proofrun">
             <strong>Proofrun</strong>
             <span>Fold 검사 결과와 Qwen3 추천 비교</span>
@@ -295,11 +307,6 @@ function AiWorkflow() {
           <a href="#project-fold">
             <strong>Fold</strong>
             <span>Orca에서 두 Codex 에이전트와 개발한 과정</span>
-            <ArrowDownRight aria-hidden="true" size={18} />
-          </a>
-          <a href="#project-framepick">
-            <strong>Framepick</strong>
-            <span>Qwen 재검토 기준을 바꾼 과정</span>
             <ArrowDownRight aria-hidden="true" size={18} />
           </a>
         </div>
